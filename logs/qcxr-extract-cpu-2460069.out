@@ -1,0 +1,16 @@
+job 2460069 on ac105: 1 node(s), 8 task(s), partition cpu
+CPU(s):              96
+Thread(s) per core:  1
+Core(s) per socket:  48
+Socket(s):           2
+Model name:          Intel(R) Xeon(R) Platinum 8468
+{"rank": 0, "world": 8, "host": "ac105", "device": "cpu", "n": 2550, "seconds": 83.36285164859146, "img_per_s": 30.58916471271033, "max_rss_mb": 1433.734375, "threads": 12, "encoder": "densenet"}
+{"rank": 6, "world": 8, "host": "ac105", "device": "cpu", "n": 2549, "seconds": 84.57168353162706, "img_per_s": 30.140111838340747, "max_rss_mb": 1365.40625, "threads": 12, "encoder": "densenet"}
+{"rank": 4, "world": 8, "host": "ac105", "device": "cpu", "n": 2549, "seconds": 84.57024164032191, "img_per_s": 30.140625716087257, "max_rss_mb": 1628.37109375, "threads": 12, "encoder": "densenet"}
+{"rank": 2, "world": 8, "host": "ac105", "device": "cpu", "n": 2549, "seconds": 84.58163113798946, "img_per_s": 30.136567073783095, "max_rss_mb": 1437.265625, "threads": 12, "encoder": "densenet"}
+{"rank": 7, "world": 8, "host": "ac105", "device": "cpu", "n": 2549, "seconds": 84.73781749792397, "img_per_s": 30.081020201664376, "max_rss_mb": 1537.1015625, "threads": 12, "encoder": "densenet"}
+{"rank": 5, "world": 8, "host": "ac105", "device": "cpu", "n": 2549, "seconds": 84.94355914741755, "img_per_s": 30.00816101402427, "max_rss_mb": 1362.15625, "threads": 12, "encoder": "densenet"}
+{"rank": 3, "world": 8, "host": "ac105", "device": "cpu", "n": 2549, "seconds": 85.03145836945623, "img_per_s": 29.977140800346604, "max_rss_mb": 1505.09375, "threads": 12, "encoder": "densenet"}
+{"rank": 1, "world": 8, "host": "ac105", "device": "cpu", "n": 2550, "seconds": 84.9964587809518, "img_per_s": 30.00124989408935, "max_rss_mb": 1422.17578125, "threads": 12, "encoder": "densenet"}
+{"mode": "flat", "seconds": 0.9590448616072536, "threads": "32", "explained_var": [0.5163748494588438, 0.5868339701982357, 0.6313868377150731, 0.8622197920661576], "n": 20394, "dim": 1024, "shape": [20394, 64]}
+ranks 8 images 20394 max s 85.03145836945623

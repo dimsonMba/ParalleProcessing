@@ -1,0 +1,8 @@
+component,workers,t1_s,tp_s,speedup,efficiency,amdahl_serial_fraction,amdahl_limit,gustafson_scaled_speedup
+"Quantum Gram matrix, MPI ranks (20,100 overlap circuits)",2,149.8947,78.041,1.9207,0.9604,0.0413,24.2264,1.9587
+"Quantum Gram matrix, joblib process pool",2,149.8947,77.8137,1.9263,0.9632,0.0382,26.1475,1.9618
+"DenseNet feature extraction, data-parallel ranks",2,73.1307,35.9822,2.0324,1.0162,0.0,inf,2.0
+"DenseNet feature extraction, intra-op threads",2,73.1307,40.5469,1.8036,0.9018,0.1089,9.1838,1.8911
+"Experiment sweep, MPI static (scatter/gather, 12 tasks)",2,342.5501,169.0749,2.026,1.013,0.0,inf,2.0
+"Experiment sweep, MPI dynamic (non-blocking master-worker)",2,342.5501,212.8727,1.6092,0.8046,0.2429,4.1174,1.7571
+PCA (threaded BLAS/LAPACK),2,1.7318,1.027,1.6862,0.8431,0.1861,5.3737,1.8139

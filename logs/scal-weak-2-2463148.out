@@ -1,0 +1,7 @@
+job 2463148 on ac036: 1 node(s), 2 task(s), partition cpu
+CPU(s):              96
+Thread(s) per core:  1
+Core(s) per socket:  48
+Socket(s):           2
+Model name:          Intel(R) Xeon(R) Platinum 8468
+{"mode": "pair_mpi", "n": 424, "qubits": 8, "kind": "zz", "device": "lightning.qubit", "ranks": 2, "threads": 1, "wall": 305.829410376, "entries": 90100, "entries_per_s": 294.60868360968664, "max_err": 4.9404924595819466e-15, "host": "ac036", "max_rss_mb": 326.30859375, "label": "weak", "compute_max": 305.575851316, "compute_sum": 609.499945227, "overhead": 0.2535590599999864}

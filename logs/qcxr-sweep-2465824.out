@@ -1,0 +1,13 @@
+job 2465824 on ac031: 2 node(s), 192 task(s), partition cpu
+CPU(s):              96
+Thread(s) per core:  1
+Core(s) per socket:  48
+Socket(s):           2
+Model name:          Intel(R) Xeon(R) Platinum 8468
+{"ranks": 192, "schedule": "dynamic", "wall": 1012.311912451, "n_tasks": 1200, "sum_busy": 178720.00055216346}
+JobID           Elapsed     MaxRSS     AveCPU   NTasks 
+------------ ---------- ---------- ---------- -------- 
+2465824        00:17:55                                
+2465824.bat+   00:17:55                              1 
+2465824.ext+   00:17:55                              2 
+2465824.0      00:17:55  73347176K 1-01:00:00        1 

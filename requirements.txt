@@ -1,0 +1,15 @@
+numpy
+scipy
+scikit-learn
+pandas
+matplotlib
+joblib
+torch
+torchvision
+torchxrayvision
+pennylane
+autoray<0.7; python_version < "3.10"   # PennyLane 0.37 (last for Python 3.9) breaks with autoray 0.7+
+pennylane-lightning
+mpi4py
+pytest
+# optional GPU: cupy-cuda12x, pennylane-lightning-gpu ; optional SigLIP: transformers

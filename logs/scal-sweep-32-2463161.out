@@ -1,0 +1,7 @@
+job 2463161 on ac034: 1 node(s), 32 task(s), partition cpu
+CPU(s):              96
+Thread(s) per core:  1
+Core(s) per socket:  48
+Socket(s):           2
+Model name:          Intel(R) Xeon(R) Platinum 8468
+{"ranks": 32, "schedule": "dynamic", "wall": 55.848279324, "n_tasks": 360, "sum_busy": 1403.2871655579656}

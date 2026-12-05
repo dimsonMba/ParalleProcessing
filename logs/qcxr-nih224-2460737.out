@@ -1,0 +1,140 @@
+job 2460737 on ac105: 1 node(s), 96 task(s), partition cpu
+CPU(s):              96
+Thread(s) per core:  1
+Core(s) per socket:  48
+Socket(s):           2
+Model name:          Intel(R) Xeon(R) Platinum 8468
+nih: 112,120 images, 30,805 patients
+split                    test            train
+atelectasis    3,279 / 25,596   8,280 / 86,524
+cardiomegaly   1,069 / 25,596   1,707 / 86,524
+consolidation  1,815 / 25,596   2,852 / 86,524
+edema            925 / 25,596   1,378 / 86,524
+effusion       4,658 / 25,596   8,659 / 86,524
+pneumonia        555 / 25,596     876 / 86,524
+pneumothorax   2,665 / 25,596   2,637 / 86,524
+no_finding     9,861 / 25,596  50,500 / 86,524
+{
+ "natural_prev": {
+  "pneumothorax": 0.030477093060884843,
+  "effusion": 0.10007627941380426,
+  "edema": 0.015926217003374786,
+  "atelectasis": 0.0956959918635292
+ },
+ "n_train": 15784,
+ "n_test": 5000,
+ "topped_up": {
+  "pneumothorax": 788,
+  "edema": 996
+ },
+ "train_pos": {
+  "pneumothorax": 1208,
+  "effusion": 1785,
+  "edema": 1200,
+  "atelectasis": 1566
+ },
+ "test_pos": {
+  "pneumothorax": 512,
+  "effusion": 903,
+  "edema": 177,
+  "atelectasis": 697
+ },
+ "patients_overlap": 0
+}
+{"rank": 7, "world": 96, "threads": 1, "n": 217, "seconds": 15.75832188129425, "img_per_s": 13.770501810702799, "errors": 0}
+{"rank": 27, "world": 96, "threads": 1, "n": 217, "seconds": 15.758953868411481, "img_per_s": 13.769949567209046, "errors": 0}
+{"rank": 52, "world": 96, "threads": 1, "n": 216, "seconds": 15.75866507831961, "img_per_s": 13.706744760834317, "errors": 0}
+{"rank": 67, "world": 96, "threads": 1, "n": 216, "seconds": 15.761578660458326, "img_per_s": 13.704211021824067, "errors": 0}
+{"rank": 31, "world": 96, "threads": 1, "n": 217, "seconds": 15.761343106627464, "img_per_s": 13.767862201334477, "errors": 0}
+{"rank": 18, "world": 96, "threads": 1, "n": 217, "seconds": 15.758396775461733, "img_per_s": 13.770436364307226, "errors": 0}
+{"rank": 68, "world": 96, "threads": 1, "n": 216, "seconds": 15.758651121519506, "img_per_s": 13.706756900343924, "errors": 0}
+{"rank": 83, "world": 96, "threads": 1, "n": 216, "seconds": 15.758221557363868, "img_per_s": 13.707130542219245, "errors": 0}
+{"rank": 35, "world": 96, "threads": 1, "n": 217, "seconds": 15.75826479587704, "img_per_s": 13.770551695309463, "errors": 0}
+{"rank": 24, "world": 96, "threads": 1, "n": 217, "seconds": 15.758451691828668, "img_per_s": 13.770388375941934, "errors": 0}
+{"rank": 33, "world": 96, "threads": 1, "n": 217, "seconds": 15.7582663372159, "img_per_s": 13.77055034839185, "errors": 0}
+{"rank": 0, "world": 96, "threads": 1, "n": 217, "seconds": 15.758573969826102, "img_per_s": 13.77028152518769, "errors": 0}
+{"rank": 36, "world": 96, "threads": 1, "n": 217, "seconds": 15.761230759322643, "img_per_s": 13.767960339749877, "errors": 0}
+{"rank": 11, "world": 96, "threads": 1, "n": 217, "seconds": 15.824859594926238, "img_per_s": 13.71260191588521, "errors": 0}
+{"rank": 65, "world": 96, "threads": 1, "n": 216, "seconds": 15.826749757863581, "img_per_s": 13.647780075165437, "errors": 0}
+{"rank": 48, "world": 96, "threads": 1, "n": 216, "seconds": 15.826415037736297, "img_per_s": 13.648068718340346, "errors": 0}
+{"rank": 59, "world": 96, "threads": 1, "n": 216, "seconds": 15.825658752582967, "img_per_s": 13.648720939641505, "errors": 0}
+{"rank": 32, "world": 96, "threads": 1, "n": 217, "seconds": 15.826942380517721, "img_per_s": 13.710797372151779, "errors": 0}
+{"rank": 14, "world": 96, "threads": 1, "n": 217, "seconds": 15.82822606060654, "img_per_s": 13.709685416995146, "errors": 0}
+{"rank": 15, "world": 96, "threads": 1, "n": 217, "seconds": 15.825525091961026, "img_per_s": 13.71202527177001, "errors": 0}
+{"rank": 26, "world": 96, "threads": 1, "n": 217, "seconds": 15.82851201388985, "img_per_s": 13.709437741815401, "errors": 0}
+{"rank": 69, "world": 96, "threads": 1, "n": 216, "seconds": 15.826088863424957, "img_per_s": 13.648350003846433, "errors": 0}
+{"rank": 34, "world": 96, "threads": 1, "n": 217, "seconds": 15.825708840042353, "img_per_s": 13.711866065104434, "errors": 0}
+{"rank": 29, "world": 96, "threads": 1, "n": 217, "seconds": 15.825064327567816, "img_per_s": 13.712424512675023, "errors": 0}
+{"rank": 20, "world": 96, "threads": 1, "n": 217, "seconds": 15.825654538348317, "img_per_s": 13.711913113872871, "errors": 0}
+{"rank": 92, "world": 96, "threads": 1, "n": 216, "seconds": 15.825429620221257, "img_per_s": 13.648918555993053, "errors": 0}
+{"rank": 66, "world": 96, "threads": 1, "n": 216, "seconds": 15.825622223317623, "img_per_s": 13.648752444105707, "errors": 0}
+{"rank": 88, "world": 96, "threads": 1, "n": 216, "seconds": 15.827225914224982, "img_per_s": 13.647369486643038, "errors": 0}
+{"rank": 89, "world": 96, "threads": 1, "n": 216, "seconds": 15.825530004687607, "img_per_s": 13.648831978203551, "errors": 0}
+{"rank": 81, "world": 96, "threads": 1, "n": 216, "seconds": 15.828464293852448, "img_per_s": 13.646301750441534, "errors": 0}
+{"rank": 74, "world": 96, "threads": 1, "n": 216, "seconds": 15.828252639621496, "img_per_s": 13.646484227785566, "errors": 0}
+{"rank": 75, "world": 96, "threads": 1, "n": 216, "seconds": 15.827334651723504, "img_per_s": 13.64727572601612, "errors": 0}
+{"rank": 94, "world": 96, "threads": 1, "n": 216, "seconds": 15.828006393276155, "img_per_s": 13.646696534805436, "errors": 0}
+{"rank": 93, "world": 96, "threads": 1, "n": 216, "seconds": 15.827372707426548, "img_per_s": 13.647242912188963, "errors": 0}
+{"rank": 12, "world": 96, "threads": 1, "n": 217, "seconds": 15.827035191468894, "img_per_s": 13.71071697098188, "errors": 0}
+{"rank": 6, "world": 96, "threads": 1, "n": 217, "seconds": 15.831182430498302, "img_per_s": 13.707125222810644, "errors": 0}
+{"rank": 53, "world": 96, "threads": 1, "n": 216, "seconds": 15.947669154964387, "img_per_s": 13.544299038380844, "errors": 0}
+{"rank": 39, "world": 96, "threads": 1, "n": 217, "seconds": 15.999959716573358, "img_per_s": 13.562534146584337, "errors": 0}
+{"rank": 41, "world": 96, "threads": 1, "n": 217, "seconds": 15.995810594409704, "img_per_s": 13.56605210590817, "errors": 0}
+{"rank": 44, "world": 96, "threads": 1, "n": 217, "seconds": 15.996164416894317, "img_per_s": 13.565752035582722, "errors": 0}
+{"rank": 46, "world": 96, "threads": 1, "n": 217, "seconds": 15.998420682735741, "img_per_s": 13.56383885030412, "errors": 0}
+{"rank": 78, "world": 96, "threads": 1, "n": 216, "seconds": 16.019482941366732, "img_per_s": 13.483581261054832, "errors": 0}
+{"rank": 71, "world": 96, "threads": 1, "n": 216, "seconds": 16.041508002206683, "img_per_s": 13.46506824484873, "errors": 0}
+{"rank": 57, "world": 96, "threads": 1, "n": 216, "seconds": 16.04136179573834, "img_per_s": 13.465190970094826, "errors": 0}
+{"rank": 17, "world": 96, "threads": 1, "n": 217, "seconds": 16.111645463854074, "img_per_s": 13.468518810622545, "errors": 0}
+{"rank": 64, "world": 96, "threads": 1, "n": 216, "seconds": 16.115926801227033, "img_per_s": 13.402890362070533, "errors": 0}
+{"rank": 58, "world": 96, "threads": 1, "n": 216, "seconds": 16.122209715656936, "img_per_s": 13.397667181455503, "errors": 0}
+{"rank": 70, "world": 96, "threads": 1, "n": 216, "seconds": 16.138613112270832, "img_per_s": 13.38404970100972, "errors": 0}
+{"rank": 3, "world": 96, "threads": 1, "n": 217, "seconds": 16.142368584871292, "img_per_s": 13.442884720360894, "errors": 0}
+{"rank": 90, "world": 96, "threads": 1, "n": 216, "seconds": 16.14621525723487, "img_per_s": 13.37774807029243, "errors": 0}
+{"rank": 42, "world": 96, "threads": 1, "n": 217, "seconds": 16.169639474712312, "img_per_s": 13.420212636117592, "errors": 0}
+{"rank": 25, "world": 96, "threads": 1, "n": 217, "seconds": 16.17158482503146, "img_per_s": 13.41859826033333, "errors": 0}
+{"rank": 38, "world": 96, "threads": 1, "n": 217, "seconds": 16.1897509181872, "img_per_s": 13.40354160459795, "errors": 0}
+{"rank": 82, "world": 96, "threads": 1, "n": 216, "seconds": 16.198565292172134, "img_per_s": 13.334514267407423, "errors": 0}
+{"rank": 1, "world": 96, "threads": 1, "n": 217, "seconds": 16.206780895590782, "img_per_s": 13.389457252367558, "errors": 0}
+{"rank": 13, "world": 96, "threads": 1, "n": 217, "seconds": 16.212565571069717, "img_per_s": 13.384679867523408, "errors": 0}
+{"rank": 23, "world": 96, "threads": 1, "n": 217, "seconds": 16.260546036064625, "img_per_s": 13.34518530427643, "errors": 0}
+{"rank": 21, "world": 96, "threads": 1, "n": 217, "seconds": 16.270814953371882, "img_per_s": 13.336762824841173, "errors": 0}
+{"rank": 9, "world": 96, "threads": 1, "n": 217, "seconds": 16.2915370920673, "img_per_s": 13.31979903269299, "errors": 0}
+{"rank": 28, "world": 96, "threads": 1, "n": 217, "seconds": 16.30014260672033, "img_per_s": 13.312766963801522, "errors": 0}
+{"rank": 54, "world": 96, "threads": 1, "n": 216, "seconds": 16.30120661854744, "img_per_s": 13.250552861175084, "errors": 0}
+{"rank": 86, "world": 96, "threads": 1, "n": 216, "seconds": 16.302450372837484, "img_per_s": 13.249541943700127, "errors": 0}
+{"rank": 19, "world": 96, "threads": 1, "n": 217, "seconds": 16.328392954543233, "img_per_s": 13.289734060425197, "errors": 0}
+{"rank": 55, "world": 96, "threads": 1, "n": 216, "seconds": 16.368824454024434, "img_per_s": 13.195816266872745, "errors": 0}
+{"rank": 30, "world": 96, "threads": 1, "n": 217, "seconds": 16.413821652531624, "img_per_s": 13.220565240303467, "errors": 0}
+{"rank": 84, "world": 96, "threads": 1, "n": 216, "seconds": 16.41379873175174, "img_per_s": 13.159659353087955, "errors": 0}
+{"rank": 49, "world": 96, "threads": 1, "n": 216, "seconds": 16.421801942400634, "img_per_s": 13.153245956662895, "errors": 0}
+{"rank": 76, "world": 96, "threads": 1, "n": 216, "seconds": 16.4346105158329, "img_per_s": 13.142994766557337, "errors": 0}
+{"rank": 4, "world": 96, "threads": 1, "n": 217, "seconds": 16.477022042497993, "img_per_s": 13.16985553823425, "errors": 0}
+{"rank": 40, "world": 96, "threads": 1, "n": 217, "seconds": 16.53675041347742, "img_per_s": 13.122287908702148, "errors": 0}
+{"rank": 10, "world": 96, "threads": 1, "n": 217, "seconds": 16.55171688552946, "img_per_s": 13.110422411207075, "errors": 0}
+{"rank": 51, "world": 96, "threads": 1, "n": 216, "seconds": 16.566251068376005, "img_per_s": 13.03855646690827, "errors": 0}
+{"rank": 95, "world": 96, "threads": 1, "n": 216, "seconds": 16.574103759601712, "img_per_s": 13.032378892576128, "errors": 0}
+{"rank": 43, "world": 96, "threads": 1, "n": 217, "seconds": 16.575702658854425, "img_per_s": 13.091451051342474, "errors": 0}
+{"rank": 22, "world": 96, "threads": 1, "n": 217, "seconds": 16.612311597913504, "img_per_s": 13.062601114901737, "errors": 0}
+{"rank": 47, "world": 96, "threads": 1, "n": 217, "seconds": 16.63553779106587, "img_per_s": 13.044363381900405, "errors": 0}
+{"rank": 62, "world": 96, "threads": 1, "n": 216, "seconds": 16.676473817788064, "img_per_s": 12.95237844403307, "errors": 0}
+{"rank": 56, "world": 96, "threads": 1, "n": 216, "seconds": 16.67625991255045, "img_per_s": 12.952544583299504, "errors": 0}
+{"rank": 8, "world": 96, "threads": 1, "n": 217, "seconds": 16.697728065773845, "img_per_s": 12.995779973492057, "errors": 0}
+{"rank": 5, "world": 96, "threads": 1, "n": 217, "seconds": 16.738106083124876, "img_per_s": 12.964429722355288, "errors": 0}
+{"rank": 63, "world": 96, "threads": 1, "n": 216, "seconds": 16.768726997077465, "img_per_s": 12.881120912615819, "errors": 0}
+{"rank": 61, "world": 96, "threads": 1, "n": 216, "seconds": 16.79121034871787, "img_per_s": 12.863873152330152, "errors": 0}
+{"rank": 73, "world": 96, "threads": 1, "n": 216, "seconds": 16.791670466773212, "img_per_s": 12.863520662069535, "errors": 0}
+{"rank": 91, "world": 96, "threads": 1, "n": 216, "seconds": 16.88530790619552, "img_per_s": 12.792186035337012, "errors": 0}
+{"rank": 60, "world": 96, "threads": 1, "n": 216, "seconds": 16.884430777281523, "img_per_s": 12.79285057632112, "errors": 0}
+{"rank": 2, "world": 96, "threads": 1, "n": 217, "seconds": 16.923204836435616, "img_per_s": 12.822630352662255, "errors": 0}
+{"rank": 37, "world": 96, "threads": 1, "n": 217, "seconds": 16.993909367360175, "img_per_s": 12.769280764600705, "errors": 0}
+{"rank": 87, "world": 96, "threads": 1, "n": 216, "seconds": 17.02351502329111, "img_per_s": 12.688331387758325, "errors": 0}
+{"rank": 45, "world": 96, "threads": 1, "n": 217, "seconds": 17.022832117974758, "img_per_s": 12.74758503732556, "errors": 0}
+{"rank": 79, "world": 96, "threads": 1, "n": 216, "seconds": 17.0233690245077, "img_per_s": 12.688440207636662, "errors": 0}
+{"rank": 85, "world": 96, "threads": 1, "n": 216, "seconds": 17.07505435589701, "img_per_s": 12.650032936814789, "errors": 0}
+{"rank": 77, "world": 96, "threads": 1, "n": 216, "seconds": 17.23759411368519, "img_per_s": 12.530751018700126, "errors": 0}
+{"rank": 50, "world": 96, "threads": 1, "n": 216, "seconds": 17.23993308842182, "img_per_s": 12.529050947712992, "errors": 0}
+{"rank": 72, "world": 96, "threads": 1, "n": 216, "seconds": 17.259115845896304, "img_per_s": 12.515125451884504, "errors": 0}
+{"rank": 80, "world": 96, "threads": 1, "n": 216, "seconds": 17.288092291913927, "img_per_s": 12.494148940946399, "errors": 0}
+{"rank": 16, "world": 96, "threads": 1, "n": 217, "seconds": 17.458177102729678, "img_per_s": 12.429705502647863, "errors": 0}
+images 20784 errors 0

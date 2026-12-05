@@ -1,0 +1,15 @@
+{"device": "default.qubit", "qubits": 4, "style": "one circuit per call", "circuits_per_s": 142.19473832562346}
+{"device": "lightning.qubit", "qubits": 4, "style": "one circuit per call", "circuits_per_s": 271.33710026191994}
+{"device": "batched numpy (B=256)", "qubits": 4, "style": "batched statevectors", "circuits_per_s": 468985.78945599485}
+{"device": "default.qubit", "qubits": 8, "style": "one circuit per call", "circuits_per_s": 65.20937837203319}
+{"device": "lightning.qubit", "qubits": 8, "style": "one circuit per call", "circuits_per_s": 131.2481405091411}
+{"device": "batched numpy (B=256)", "qubits": 8, "style": "batched statevectors", "circuits_per_s": 17564.296053895814}
+{"device": "default.qubit", "qubits": 12, "style": "one circuit per call", "circuits_per_s": 31.602288423127437}
+{"device": "lightning.qubit", "qubits": 12, "style": "one circuit per call", "circuits_per_s": 96.2383197957208}
+{"device": "batched numpy (B=256)", "qubits": 12, "style": "batched statevectors", "circuits_per_s": 498.4091245568641}
+{"device": "default.qubit", "qubits": 16, "style": "one circuit per call", "circuits_per_s": 8.88496951822555}
+{"device": "lightning.qubit", "qubits": 16, "style": "one circuit per call", "circuits_per_s": 44.95815593817464}
+{"device": "batched numpy (B=256)", "qubits": 16, "style": "batched statevectors", "circuits_per_s": 19.03970147983939}
+{"device": "default.qubit", "qubits": 20, "style": "one circuit per call", "circuits_per_s": 0.5069221048143224}
+{"device": "lightning.qubit", "qubits": 20, "style": "one circuit per call", "circuits_per_s": 4.377777080284369}
+{"device": "batched numpy (B=16)", "qubits": 20, "style": "batched statevectors", "circuits_per_s": 0.9311695641338072}

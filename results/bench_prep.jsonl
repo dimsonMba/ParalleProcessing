@@ -1,0 +1,4 @@
+{"rank": 0, "world": 1, "threads": 1, "n": 3200, "seconds": 2.9535914330000423, "img_per_s": 1083.4267611447106, "errors": 0}
+{"rank": 1, "world": 2, "threads": 1, "n": 1600, "seconds": 1.8014915559999736, "img_per_s": 888.152927873076, "errors": 0}
+{"rank": 0, "world": 2, "threads": 1, "n": 1600, "seconds": 1.8024964219999902, "img_per_s": 887.657795306297, "errors": 0}
+{"rank": 0, "world": 1, "threads": 2, "n": 3200, "seconds": 1.879308887000093, "img_per_s": 1702.7536144460546, "errors": 0}

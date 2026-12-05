@@ -1,0 +1,11 @@
+job 2463167 on ac086: 2 node(s), 192 task(s), partition cpu
+CPU(s):              96
+Thread(s) per core:  1
+Core(s) per socket:  48
+Socket(s):           2
+Model name:          Intel(R) Xeon(R) Platinum 8468
+{"ranks": 96, "schedule": "dynamic", "wall": 172.616227387, "n_tasks": 80, "sum_busy": 6328.2994566801935}
+{"ranks": 96, "schedule": "dynamic", "wall": 83.727750974, "n_tasks": 80, "sum_busy": 2555.5126353818923}
+48 ranks/node: 80 tasks, mean t_task 79.1 s
+96 ranks/node: 80 tasks, mean t_task 31.9 s
+slowdown packed/spread: 0.40x

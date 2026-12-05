@@ -1,0 +1,4 @@
+{"rank": 0, "world": 1, "host": "vm", "device": "cpu", "n": 384, "seconds": 73.13074598499952, "img_per_s": 5.250869450706349, "max_rss_mb": 1382.26953125, "threads": 1, "encoder": "densenet"}
+{"rank": 1, "world": 2, "host": "vm", "device": "cpu", "n": 192, "seconds": 35.498641402999056, "img_per_s": 5.408657695383777, "max_rss_mb": 1382.24609375, "threads": 1, "encoder": "densenet"}
+{"rank": 0, "world": 2, "host": "vm", "device": "cpu", "n": 192, "seconds": 35.982204886000545, "img_per_s": 5.3359709503155175, "max_rss_mb": 1382.234375, "threads": 1, "encoder": "densenet"}
+{"rank": 0, "world": 1, "host": "vm", "device": "cpu", "n": 384, "seconds": 40.546863118001056, "img_per_s": 9.470523006489264, "max_rss_mb": 1382.1328125, "threads": 2, "encoder": "densenet"}

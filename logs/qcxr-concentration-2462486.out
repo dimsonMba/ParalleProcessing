@@ -1,0 +1,19 @@
+job 2462486 on ac014: 1 node(s), 1 task(s), partition cpu
+CPU(s):              96
+Thread(s) per core:  1
+Core(s) per socket:  48
+Socket(s):           2
+Model name:          Intel(R) Xeon(R) Platinum 8468
+Traceback (most recent call last):
+  File "$SCRATCH/qcxr/src/concentration_check.py", line 106, in <module>
+    main()
+  File "$SCRATCH/qcxr/src/concentration_check.py", line 94, in main
+    Zz, Zh, Z = load(a.zones), load(a.halves), load(a.z)
+                ^^^^^^^^^^^^^
+  File "$SCRATCH/qcxr/src/concentration_check.py", line 93, in <lambda>
+    load = lambda p: np.load(p, mmap_mode="r") if p else None
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$SCRATCH/envs/qcxr/lib/python3.12/site-packages/numpy/lib/_npyio_impl.py", line 454, in load
+    fid = stack.enter_context(open(os.fspath(file), "rb"))
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '$SCRATCH/qcxr_data/pilot/pca_zones.npy'

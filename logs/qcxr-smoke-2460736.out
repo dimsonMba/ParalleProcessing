@@ -1,0 +1,23 @@
+job 2460736 on ac037: 1 node(s), 8 task(s), partition cpu
+CPU(s):              96
+Thread(s) per core:  1
+Core(s) per socket:  48
+Socket(s):           2
+Model name:          Intel(R) Xeon(R) Platinum 8468
+srun rank (0, 2)
+srun rank (1, 2)
+serial ok
+mpirun rank (0, 2)
+mpirun rank (1, 2)
+.....................................                                    [100%]
+37 passed in 202.34s (0:03:22)
+{"ranks": 8, "schedule": "dynamic", "wall": 14.118220301000001, "n_tasks": 3, "sum_busy": 23.499121341854334}
+[1796336632.771433] [ac037:2288687:0]       tag_match.c:62   UCX  WARN  unexpected tag-receive descriptor 0x9a3cc40 was not matched
+[1796336632.771452] [ac037:2288687:0]       tag_match.c:62   UCX  WARN  unexpected tag-receive descriptor 0x9a3cb80 was not matched
+[1796336632.771454] [ac037:2288687:0]       tag_match.c:62   UCX  WARN  unexpected tag-receive descriptor 0x9a3cac0 was not matched
+[1796336632.771456] [ac037:2288687:0]       tag_match.c:62   UCX  WARN  unexpected tag-receive descriptor 0x9a3ca00 was not matched
+[1796336632.771458] [ac037:2288687:0]       tag_match.c:62   UCX  WARN  unexpected tag-receive descriptor 0x9a3c940 was not matched
+[1796336632.771459] [ac037:2288687:0]       tag_match.c:62   UCX  WARN  unexpected tag-receive descriptor 0x9a3c880 was not matched
+[1796336632.771460] [ac037:2288687:0]       tag_match.c:62   UCX  WARN  unexpected tag-receive descriptor 0x9a3c700 was not matched
+16 model fits
+SMOKE OK

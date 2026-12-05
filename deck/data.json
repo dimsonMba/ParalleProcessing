@@ -1,0 +1,964 @@
+{
+ "pool": {
+  "natural_prev": {
+   "pneumothorax": 0.04721669980119284,
+   "effusion": 0.1180226334301881,
+   "edema": 0.021537442014579192,
+   "atelectasis": 0.10190141204057705
+  },
+  "n_train": 15394,
+  "n_test": 5000,
+  "train_pos": {
+   "pneumothorax": 1209,
+   "effusion": 2011,
+   "edema": 1200,
+   "atelectasis": 1558
+  },
+  "test_pos": {
+   "pneumothorax": 237,
+   "effusion": 597,
+   "edema": 91,
+   "atelectasis": 520
+  }
+ },
+ "cond": {
+  "effusion": {
+   "n_pos": [
+    25,
+    50,
+    100,
+    250,
+    500
+   ],
+   "seeds": 8,
+   "tasks": 120,
+   "lines": {
+    "logreg": {
+     "auprc": [
+      0.2324,
+      0.2558,
+      0.2669,
+      0.2763,
+      0.2729
+     ],
+     "se": [
+      0.0142,
+      0.0041,
+      0.0024,
+      0.0014,
+      0.0024
+     ],
+     "auroc": [
+      0.6899,
+      0.7107,
+      0.7298,
+      0.7309,
+      0.7337
+     ]
+    },
+    "svm_rbf": {
+     "auprc": [
+      0.2107,
+      0.2185,
+      0.2662,
+      0.2648,
+      0.277
+     ],
+     "se": [
+      0.0147,
+      0.016,
+      0.0025,
+      0.0074,
+      0.0043
+     ],
+     "auroc": [
+      0.6577,
+      0.6676,
+      0.726,
+      0.7244,
+      0.735
+     ]
+    },
+    "mlp": {
+     "auprc": [
+      0.2083,
+      0.2155,
+      0.2359,
+      0.2651,
+      0.2668
+     ],
+     "se": [
+      0.0079,
+      0.0092,
+      0.007,
+      0.0037,
+      0.0068
+     ],
+     "auroc": [
+      0.6556,
+      0.6676,
+      0.7007,
+      0.726,
+      0.7275
+     ]
+    },
+    "qsvm_z": {
+     "auprc": [
+      0.2068,
+      0.218,
+      0.2587,
+      0.2783,
+      0.2748
+     ],
+     "se": [
+      0.0193,
+      0.0157,
+      0.0041,
+      0.0023,
+      0.0037
+     ],
+     "auroc": [
+      0.6447,
+      0.6736,
+      0.7214,
+      0.7315,
+      0.7337
+     ]
+    },
+    "qsvm_zz": {
+     "auprc": [
+      0.1456,
+      0.1667,
+      0.1918,
+      0.2184,
+      0.2418
+     ],
+     "se": [
+      0.0109,
+      0.012,
+      0.0131,
+      0.0049,
+      0.0023
+     ],
+     "auroc": [
+      0.558,
+      0.5982,
+      0.6269,
+      0.6851,
+      0.7028
+     ]
+    },
+    "vqc_z": {
+     "auprc": [
+      0.2178,
+      0.2261,
+      0.246,
+      0.2609,
+      0.2642
+     ],
+     "se": [
+      0.0083,
+      0.0085,
+      0.0065,
+      0.0022,
+      0.0048
+     ],
+     "auroc": [
+      0.6603,
+      0.6788,
+      0.7133,
+      0.7183,
+      0.7219
+     ]
+    },
+    "vqc_zz": {
+     "auprc": [
+      0.169,
+      0.1825,
+      0.2108,
+      0.2165,
+      0.2363
+     ],
+     "se": [
+      0.0094,
+      0.0076,
+      0.0082,
+      0.0054,
+      0.0077
+     ],
+     "auroc": [
+      0.5934,
+      0.6264,
+      0.6766,
+      0.6832,
+      0.6993
+     ]
+    },
+    "dl_transfer": {
+     "auprc": [
+      0.1938,
+      0.2113,
+      0.2287,
+      0.2357,
+      0.2606
+     ],
+     "se": [
+      0.0073,
+      0.0063,
+      0.0061,
+      0.0097,
+      0.009
+     ],
+     "auroc": [
+      0.6283,
+      0.6564,
+      0.68,
+      0.6896,
+      0.717
+     ]
+    },
+    "dl_cnn": {
+     "auprc": [
+      0.192,
+      0.1966,
+      0.2054,
+      0.2577,
+      0.3158
+     ],
+     "se": [
+      0.011,
+      0.0115,
+      0.0152,
+      0.012,
+      0.0105
+     ],
+     "auroc": [
+      0.6373,
+      0.649,
+      0.6635,
+      0.7049,
+      0.7552
+     ]
+    },
+    "logreg_pca64": {
+     "auprc": [
+      0.1934,
+      0.2184,
+      0.2354,
+      0.284,
+      0.2949
+     ],
+     "se": [
+      0.0105,
+      0.0072,
+      0.0075,
+      0.005,
+      0.0035
+     ],
+     "auroc": [
+      0.6355,
+      0.6719,
+      0.6935,
+      0.7338,
+      0.7434
+     ]
+    }
+   },
+   "prev": 0.1194,
+   "best_q_minus_best_c": {
+    "min": -0.0297,
+    "max": 0.002,
+    "cells": 15,
+    "cells_q_ahead": 2
+   },
+   "paired": {
+    "logreg": {
+     "cells": 60,
+     "better": 1,
+     "worse": 45,
+     "lo": -0.0891,
+     "hi": 0.0153
+    },
+    "svm_rbf": {
+     "cells": 60,
+     "better": 1,
+     "worse": 33,
+     "lo": -0.0762,
+     "hi": 0.0139
+    },
+    "mlp": {
+     "cells": 60,
+     "better": 7,
+     "worse": 31,
+     "lo": -0.0627,
+     "hi": 0.0229
+    },
+    "dl_transfer": {
+     "cells": 20,
+     "better": 5,
+     "worse": 8,
+     "lo": -0.0482,
+     "hi": 0.0426
+    },
+    "dl_cnn": {
+     "cells": 20,
+     "better": 4,
+     "worse": 9,
+     "lo": -0.0795,
+     "hi": 0.0532
+    }
+   },
+   "dl_better_by_npos": {
+    "25": 2,
+    "50": 2,
+    "100": 3,
+    "250": 2,
+    "500": 0
+   },
+   "dl_worse_by_npos": {
+    "25": 4,
+    "50": 3,
+    "100": 1,
+    "250": 3,
+    "500": 6
+   },
+   "runtime_n1500": {
+    "dl_cnn": 22.418,
+    "dl_transfer": 37.569,
+    "logreg": 0.07,
+    "logreg_pca64": 0.1,
+    "mlp": 6.518,
+    "qsvm_z": 2.611,
+    "qsvm_zz": 2.69,
+    "svm_rbf": 1.813,
+    "vqc_z": 28.046,
+    "vqc_zz": 28.271
+   },
+   "best_classical_by_cell": {
+    "4|25": "logreg",
+    "4|50": "logreg",
+    "4|100": "logreg",
+    "4|250": "logreg",
+    "4|500": "mlp",
+    "6|25": "logreg",
+    "6|50": "logreg",
+    "6|100": "svm_rbf",
+    "6|250": "logreg",
+    "6|500": "svm_rbf",
+    "8|25": "logreg",
+    "8|50": "logreg",
+    "8|100": "logreg",
+    "8|250": "logreg",
+    "8|500": "svm_rbf"
+   },
+   "qsvm_scale_counts": {
+    "0.1": 180,
+    "0.25": 43,
+    "0.5": 10,
+    "1.0": 7
+   }
+  },
+  "pneumothorax": {
+   "n_pos": [
+    25,
+    50,
+    100,
+    250,
+    500
+   ],
+   "seeds": 8,
+   "tasks": 120,
+   "lines": {
+    "logreg": {
+     "auprc": [
+      0.0517,
+      0.0533,
+      0.057,
+      0.0584,
+      0.0586
+     ],
+     "se": [
+      0.002,
+      0.0012,
+      0.001,
+      0.0004,
+      0.0003
+     ],
+     "auroc": [
+      0.5481,
+      0.562,
+      0.5822,
+      0.5979,
+      0.5987
+     ]
+    },
+    "svm_rbf": {
+     "auprc": [
+      0.0626,
+      0.0697,
+      0.0759,
+      0.0811,
+      0.0846
+     ],
+     "se": [
+      0.0022,
+      0.0024,
+      0.0015,
+      0.0028,
+      0.0024
+     ],
+     "auroc": [
+      0.5716,
+      0.6034,
+      0.6219,
+      0.6414,
+      0.6573
+     ]
+    },
+    "mlp": {
+     "auprc": [
+      0.0635,
+      0.0634,
+      0.0734,
+      0.0753,
+      0.0781
+     ],
+     "se": [
+      0.0016,
+      0.0016,
+      0.0019,
+      0.0023,
+      0.0012
+     ],
+     "auroc": [
+      0.5951,
+      0.5909,
+      0.6321,
+      0.6382,
+      0.6538
+     ]
+    },
+    "qsvm_z": {
+     "auprc": [
+      0.0554,
+      0.0662,
+      0.0669,
+      0.0788,
+      0.0781
+     ],
+     "se": [
+      0.003,
+      0.0024,
+      0.0019,
+      0.0038,
+      0.001
+     ],
+     "auroc": [
+      0.5304,
+      0.5953,
+      0.5958,
+      0.6358,
+      0.6511
+     ]
+    },
+    "qsvm_zz": {
+     "auprc": [
+      0.0539,
+      0.0609,
+      0.0639,
+      0.0708,
+      0.0806
+     ],
+     "se": [
+      0.0018,
+      0.0042,
+      0.0041,
+      0.0042,
+      0.0014
+     ],
+     "auroc": [
+      0.5061,
+      0.5459,
+      0.559,
+      0.5905,
+      0.6438
+     ]
+    },
+    "vqc_z": {
+     "auprc": [
+      0.0609,
+      0.0597,
+      0.0688,
+      0.0741,
+      0.0765
+     ],
+     "se": [
+      0.0025,
+      0.0021,
+      0.0026,
+      0.0023,
+      0.0014
+     ],
+     "auroc": [
+      0.5796,
+      0.5856,
+      0.6175,
+      0.6349,
+      0.6467
+     ]
+    },
+    "vqc_zz": {
+     "auprc": [
+      0.0584,
+      0.0627,
+      0.0633,
+      0.068,
+      0.0688
+     ],
+     "se": [
+      0.0031,
+      0.0037,
+      0.0029,
+      0.0035,
+      0.0013
+     ],
+     "auroc": [
+      0.5653,
+      0.5793,
+      0.594,
+      0.6077,
+      0.6252
+     ]
+    },
+    "dl_transfer": {
+     "auprc": [
+      0.0662,
+      0.0685,
+      0.0768,
+      0.0758,
+      0.0774
+     ],
+     "se": [
+      0.0023,
+      0.002,
+      0.0035,
+      0.002,
+      0.0023
+     ],
+     "auroc": [
+      0.5909,
+      0.6033,
+      0.6335,
+      0.6334,
+      0.6409
+     ]
+    },
+    "dl_cnn": {
+     "auprc": [
+      0.0674,
+      0.0658,
+      0.0735,
+      0.0801,
+      0.0813
+     ],
+     "se": [
+      0.0036,
+      0.0027,
+      0.0034,
+      0.0037,
+      0.0035
+     ],
+     "auroc": [
+      0.5889,
+      0.5857,
+      0.6062,
+      0.6301,
+      0.6408
+     ]
+    },
+    "logreg_pca64": {
+     "auprc": [
+      0.0591,
+      0.063,
+      0.0676,
+      0.0746,
+      0.0777
+     ],
+     "se": [
+      0.0025,
+      0.003,
+      0.0019,
+      0.0022,
+      0.0013
+     ],
+     "auroc": [
+      0.574,
+      0.5847,
+      0.6171,
+      0.6445,
+      0.6563
+     ]
+    }
+   },
+   "prev": 0.0474,
+   "best_q_minus_best_c": {
+    "min": -0.0077,
+    "max": 0.0013,
+    "cells": 15,
+    "cells_q_ahead": 1
+   },
+   "paired": {
+    "logreg": {
+     "cells": 60,
+     "better": 50,
+     "worse": 0,
+     "lo": 0.0,
+     "hi": 0.022
+    },
+    "svm_rbf": {
+     "cells": 60,
+     "better": 0,
+     "worse": 44,
+     "lo": -0.0159,
+     "hi": 0.0013
+    },
+    "mlp": {
+     "cells": 60,
+     "better": 1,
+     "worse": 27,
+     "lo": -0.0111,
+     "hi": 0.0035
+    },
+    "dl_transfer": {
+     "cells": 20,
+     "better": 0,
+     "worse": 11,
+     "lo": -0.0135,
+     "hi": 0.0032
+    },
+    "dl_cnn": {
+     "cells": 20,
+     "better": 0,
+     "worse": 8,
+     "lo": -0.0135,
+     "hi": 0.0004
+    }
+   },
+   "dl_better_by_npos": {
+    "25": 0,
+    "50": 0,
+    "100": 0,
+    "250": 0,
+    "500": 0
+   },
+   "dl_worse_by_npos": {
+    "25": 6,
+    "50": 2,
+    "100": 6,
+    "250": 3,
+    "500": 2
+   },
+   "runtime_n1500": {
+    "dl_cnn": 14.006,
+    "dl_transfer": 39.917,
+    "logreg": 0.083,
+    "logreg_pca64": 0.087,
+    "mlp": 6.961,
+    "qsvm_z": 2.493,
+    "qsvm_zz": 2.623,
+    "svm_rbf": 2.007,
+    "vqc_z": 28.463,
+    "vqc_zz": 28.322
+   },
+   "best_classical_by_cell": {
+    "4|25": "svm_rbf",
+    "4|50": "svm_rbf",
+    "4|100": "mlp",
+    "4|250": "svm_rbf",
+    "4|500": "svm_rbf",
+    "6|25": "svm_rbf",
+    "6|50": "svm_rbf",
+    "6|100": "svm_rbf",
+    "6|250": "svm_rbf",
+    "6|500": "svm_rbf",
+    "8|25": "mlp",
+    "8|50": "svm_rbf",
+    "8|100": "svm_rbf",
+    "8|250": "svm_rbf",
+    "8|500": "svm_rbf"
+   },
+   "qsvm_scale_counts": {
+    "0.25": 85,
+    "0.1": 85,
+    "0.5": 40,
+    "1.0": 30
+   }
+  }
+ },
+ "n_fits": 1920,
+ "scaling": [
+  {
+   "component": "Quantum Gram matrix, MPI ranks (20,100 overlap circuits)",
+   "workers": 2,
+   "t1_s": 149.8947,
+   "tp_s": 78.041,
+   "speedup": 1.9207,
+   "efficiency": 0.9604,
+   "amdahl_serial_fraction": 0.0413,
+   "amdahl_limit": 24.2264,
+   "gustafson_scaled_speedup": 1.9587
+  },
+  {
+   "component": "Quantum Gram matrix, joblib process pool",
+   "workers": 2,
+   "t1_s": 149.8947,
+   "tp_s": 77.8137,
+   "speedup": 1.9263,
+   "efficiency": 0.9632,
+   "amdahl_serial_fraction": 0.0382,
+   "amdahl_limit": 26.1475,
+   "gustafson_scaled_speedup": 1.9618
+  },
+  {
+   "component": "DenseNet feature extraction, data-parallel ranks",
+   "workers": 2,
+   "t1_s": 73.1307,
+   "tp_s": 35.9822,
+   "speedup": 2.0324,
+   "efficiency": 1.0162,
+   "amdahl_serial_fraction": 0.0,
+   "amdahl_limit": null,
+   "gustafson_scaled_speedup": 2.0
+  },
+  {
+   "component": "DenseNet feature extraction, intra-op threads",
+   "workers": 2,
+   "t1_s": 73.1307,
+   "tp_s": 40.5469,
+   "speedup": 1.8036,
+   "efficiency": 0.9018,
+   "amdahl_serial_fraction": 0.1089,
+   "amdahl_limit": 9.1838,
+   "gustafson_scaled_speedup": 1.8911
+  },
+  {
+   "component": "Experiment sweep, MPI static (scatter/gather, 12 tasks)",
+   "workers": 2,
+   "t1_s": 342.5501,
+   "tp_s": 169.0749,
+   "speedup": 2.026,
+   "efficiency": 1.013,
+   "amdahl_serial_fraction": 0.0,
+   "amdahl_limit": null,
+   "gustafson_scaled_speedup": 2.0
+  },
+  {
+   "component": "Experiment sweep, MPI dynamic (non-blocking master-worker)",
+   "workers": 2,
+   "t1_s": 342.5501,
+   "tp_s": 212.8727,
+   "speedup": 1.6092,
+   "efficiency": 0.8046,
+   "amdahl_serial_fraction": 0.2429,
+   "amdahl_limit": 4.1174,
+   "gustafson_scaled_speedup": 1.7571
+  },
+  {
+   "component": "PCA (threaded BLAS/LAPACK)",
+   "workers": 2,
+   "t1_s": 1.7318,
+   "tp_s": 1.027,
+   "speedup": 1.6862,
+   "efficiency": 0.8431,
+   "amdahl_serial_fraction": 0.1861,
+   "amdahl_limit": 5.3737,
+   "gustafson_scaled_speedup": 1.8139
+  }
+ ],
+ "scaling_extra": {
+  "items": [
+   [
+    "PennyLane default.qubit, one circuit per entry",
+    62.14212504269819
+   ],
+   [
+    "PennyLane lightning.qubit, one circuit per entry, 1 rank",
+    134.09416871614368
+   ],
+   [
+    "same, 2 MPI ranks",
+    257.55707515415884
+   ],
+   [
+    "Cached statevectors + BLAS overlap, 1 thread",
+    8761149.600269027
+   ],
+   [
+    "same, 2 threads",
+    13624674.946273431
+   ]
+  ],
+  "weak": {
+   "t1": 77.39513328000001,
+   "n1": 140,
+   "t2": 84.217409479,
+   "n2": 198,
+   "efficiency": 0.9189920915259077
+  }
+ },
+ "sweep_util": {
+  "effusion": {
+   "wall": 2797.3,
+   "sum_busy": 5265.0,
+   "util": 0.9411
+  },
+  "pneumothorax": {
+   "wall": 2745.4,
+   "sum_busy": 5229.7,
+   "util": 0.9524
+  }
+ },
+ "extract": [
+  {
+   "rank": 0,
+   "world": 1,
+   "host": "vm",
+   "device": "cpu",
+   "n": 384,
+   "seconds": 73.13074598499952,
+   "img_per_s": 5.250869450706349,
+   "max_rss_mb": 1382.26953125,
+   "threads": 1,
+   "encoder": "densenet"
+  },
+  {
+   "rank": 1,
+   "world": 2,
+   "host": "vm",
+   "device": "cpu",
+   "n": 192,
+   "seconds": 35.498641402999056,
+   "img_per_s": 5.408657695383777,
+   "max_rss_mb": 1382.24609375,
+   "threads": 1,
+   "encoder": "densenet"
+  },
+  {
+   "rank": 0,
+   "world": 2,
+   "host": "vm",
+   "device": "cpu",
+   "n": 192,
+   "seconds": 35.982204886000545,
+   "img_per_s": 5.3359709503155175,
+   "max_rss_mb": 1382.234375,
+   "threads": 1,
+   "encoder": "densenet"
+  },
+  {
+   "rank": 0,
+   "world": 1,
+   "host": "vm",
+   "device": "cpu",
+   "n": 384,
+   "seconds": 40.546863118001056,
+   "img_per_s": 9.470523006489264,
+   "max_rss_mb": 1382.1328125,
+   "threads": 2,
+   "encoder": "densenet"
+  }
+ ],
+ "bestshot": {
+  "rows": [
+   {
+    "run": "best_pca8",
+    "n_pos": 25,
+    "best_q": "vqc_z",
+    "q": 0.2178,
+    "best_c": "svm_rbf",
+    "c": 0.2356
+   },
+   {
+    "run": "best_pca8",
+    "n_pos": 100,
+    "best_q": "qsvm_z",
+    "q": 0.267,
+    "best_c": "svm_rbf",
+    "c": 0.2683
+   },
+   {
+    "run": "best_pca8",
+    "n_pos": 500,
+    "best_q": "qsvm_z",
+    "q": 0.2715,
+    "best_c": "svm_rbf",
+    "c": 0.2731
+   },
+   {
+    "run": "best_pls12",
+    "n_pos": 25,
+    "best_q": "qsvm_z",
+    "q": 0.2057,
+    "best_c": "logreg",
+    "c": 0.2077
+   },
+   {
+    "run": "best_pls12",
+    "n_pos": 100,
+    "best_q": "qsvm_z",
+    "q": 0.2498,
+    "best_c": "logreg",
+    "c": 0.2495
+   },
+   {
+    "run": "best_pls12",
+    "n_pos": 500,
+    "best_q": "qsvm_z",
+    "q": 0.2907,
+    "best_c": "svm_rbf",
+    "c": 0.2886
+   },
+   {
+    "run": "best_pls8",
+    "n_pos": 25,
+    "best_q": "qsvm_z",
+    "q": 0.2092,
+    "best_c": "logreg",
+    "c": 0.2074
+   },
+   {
+    "run": "best_pls8",
+    "n_pos": 100,
+    "best_q": "qsvm_z",
+    "q": 0.2518,
+    "best_c": "logreg",
+    "c": 0.2535
+   },
+   {
+    "run": "best_pls8",
+    "n_pos": 500,
+    "best_q": "qsvm_z",
+    "q": 0.2909,
+    "best_c": "svm_rbf",
+    "c": 0.2887
+   }
+  ],
+  "seeds": 4,
+  "cells": 39,
+  "better": 3,
+  "worse": 24,
+  "better_lo": 0.0021,
+  "better_hi": 0.0082,
+  "pqk_zz_mean": 0.1669
+ },
+ "explain": {
+  "sim_svm": 0.9931366427626522,
+  "sim_lr": 0.9960294535687332,
+  "auprc": {
+   "Logistic regression": 0.27118244897669896,
+   "RBF-SVM": 0.2806788176224581,
+   "Quantum kernel SVM (Z)": 0.28289735526823145,
+   "Variational quantum (Z)": 0.2713862843413441
+  }
+ }
+}

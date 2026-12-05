@@ -1,0 +1,6 @@
+__pycache__/
+.pytest_cache/
+*.pyc
+deck/*.pptx
+results/*/scores/
+results/smoke/

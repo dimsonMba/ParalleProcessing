@@ -1,0 +1,213 @@
+job 2460044 on ac102: 1 node(s), 96 task(s), partition cpu
+CPU(s):              96
+Thread(s) per core:  1
+Core(s) per socket:  48
+Socket(s):           2
+Model name:          Intel(R) Xeon(R) Platinum 8468
+nih: 112,120 images, 30,805 patients
+split                    test            train
+atelectasis    3,279 / 25,596   8,280 / 86,524
+cardiomegaly   1,069 / 25,596   1,707 / 86,524
+consolidation  1,815 / 25,596   2,852 / 86,524
+edema            925 / 25,596   1,378 / 86,524
+effusion       4,658 / 25,596   8,659 / 86,524
+pneumonia        555 / 25,596     876 / 86,524
+pneumothorax   2,665 / 25,596   2,637 / 86,524
+no_finding     9,861 / 25,596  50,500 / 86,524
+{
+ "natural_prev": {
+  "pneumothorax": 0.030477093060884843,
+  "effusion": 0.10007627941380426,
+  "edema": 0.015926217003374786,
+  "atelectasis": 0.0956959918635292
+ },
+ "n_train": 15784,
+ "n_test": 5000,
+ "topped_up": {
+  "pneumothorax": 788,
+  "edema": 996
+ },
+ "train_pos": {
+  "pneumothorax": 1208,
+  "effusion": 1785,
+  "edema": 1200,
+  "atelectasis": 1566
+ },
+ "test_pos": {
+  "pneumothorax": 512,
+  "effusion": 903,
+  "edema": 177,
+  "atelectasis": 697
+ },
+ "patients_overlap": 0
+}
+Traceback (most recent call last):
+  File "$SCRATCH/qcxr/src/preprocess_parallel.py", line 96, in <module>
+    main()
+  File "$SCRATCH/qcxr/src/preprocess_parallel.py", line 57, in main
+    np.lib.format.open_memmap(out / "images.npy", mode="w+", dtype=np.uint8, shape=(n, a.size, a.size)).flush()
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$SCRATCH/envs/qcxr/lib/python3.12/site-packages/numpy/lib/_format_impl.py", line 994, in open_memmap
+    marray = numpy.memmap(filename, dtype=dtype, shape=shape, order=order,
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$SCRATCH/envs/qcxr/lib/python3.12/site-packages/numpy/_core/memmap.py", line 290, in __new__
+    mm = mmap.mmap(fid.fileno(), bytes, access=acc, offset=start)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: mmap length is greater than file size
+Traceback (most recent call last):
+  File "$SCRATCH/qcxr/src/preprocess_parallel.py", line 96, in <module>
+    main()
+  File "$SCRATCH/qcxr/src/preprocess_parallel.py", line 57, in main
+    np.lib.format.open_memmap(out / "images.npy", mode="w+", dtype=np.uint8, shape=(n, a.size, a.size)).flush()
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$SCRATCH/envs/qcxr/lib/python3.12/site-packages/numpy/lib/_format_impl.py", line 994, in open_memmap
+    marray = numpy.memmap(filename, dtype=dtype, shape=shape, order=order,
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$SCRATCH/envs/qcxr/lib/python3.12/site-packages/numpy/_core/memmap.py", line 290, in __new__
+    mm = mmap.mmap(fid.fileno(), bytes, access=acc, offset=start)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: mmap length is greater than file size
+Traceback (most recent call last):
+  File "$SCRATCH/qcxr/src/preprocess_parallel.py", line 96, in <module>
+    main()
+  File "$SCRATCH/qcxr/src/preprocess_parallel.py", line 57, in main
+    np.lib.format.open_memmap(out / "images.npy", mode="w+", dtype=np.uint8, shape=(n, a.size, a.size)).flush()
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$SCRATCH/envs/qcxr/lib/python3.12/site-packages/numpy/lib/_format_impl.py", line 994, in open_memmap
+    marray = numpy.memmap(filename, dtype=dtype, shape=shape, order=order,
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$SCRATCH/envs/qcxr/lib/python3.12/site-packages/numpy/_core/memmap.py", line 290, in __new__
+Traceback (most recent call last):
+  File "$SCRATCH/qcxr/src/preprocess_parallel.py", line 96, in <module>
+Traceback (most recent call last):
+  File "$SCRATCH/qcxr/src/preprocess_parallel.py", line 96, in <module>
+Traceback (most recent call last):
+  File "$SCRATCH/qcxr/src/preprocess_parallel.py", line 96, in <module>
+    mm = mmap.mmap(fid.fileno(), bytes, access=acc, offset=start)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: mmap length is greater than file size
+    main()
+    main()
+  File "$SCRATCH/qcxr/src/preprocess_parallel.py", line 57, in main
+  File "$SCRATCH/qcxr/src/preprocess_parallel.py", line 57, in main
+    main()
+    np.lib.format.open_memmap(out / "images.npy", mode="w+", dtype=np.uint8, shape=(n, a.size, a.size)).flush()
+  File "$SCRATCH/qcxr/src/preprocess_parallel.py", line 57, in main
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$SCRATCH/envs/qcxr/lib/python3.12/site-packages/numpy/lib/_format_impl.py", line 994, in open_memmap
+    np.lib.format.open_memmap(out / "images.npy", mode="w+", dtype=np.uint8, shape=(n, a.size, a.size)).flush()
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$SCRATCH/envs/qcxr/lib/python3.12/site-packages/numpy/lib/_format_impl.py", line 994, in open_memmap
+    np.lib.format.open_memmap(out / "images.npy", mode="w+", dtype=np.uint8, shape=(n, a.size, a.size)).flush()
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$SCRATCH/envs/qcxr/lib/python3.12/site-packages/numpy/lib/_format_impl.py", line 994, in open_memmap
+    marray = numpy.memmap(filename, dtype=dtype, shape=shape, order=order,
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$SCRATCH/envs/qcxr/lib/python3.12/site-packages/numpy/_core/memmap.py", line 290, in __new__
+    marray = numpy.memmap(filename, dtype=dtype, shape=shape, order=order,
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$SCRATCH/envs/qcxr/lib/python3.12/site-packages/numpy/_core/memmap.py", line 290, in __new__
+    mm = mmap.mmap(fid.fileno(), bytes, access=acc, offset=start)
+Traceback (most recent call last):
+  File "$SCRATCH/qcxr/src/preprocess_parallel.py", line 96, in <module>
+    marray = numpy.memmap(filename, dtype=dtype, shape=shape, order=order,
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: mmap length is greater than file size
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$SCRATCH/envs/qcxr/lib/python3.12/site-packages/numpy/_core/memmap.py", line 290, in __new__
+Traceback (most recent call last):
+  File "$SCRATCH/qcxr/src/preprocess_parallel.py", line 96, in <module>
+Traceback (most recent call last):
+  File "$SCRATCH/qcxr/src/preprocess_parallel.py", line 96, in <module>
+    mm = mmap.mmap(fid.fileno(), bytes, access=acc, offset=start)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: mmap length is greater than file size
+    mm = mmap.mmap(fid.fileno(), bytes, access=acc, offset=start)
+    main()
+  File "$SCRATCH/qcxr/src/preprocess_parallel.py", line 57, in main
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: mmap length is greater than file size
+    main()
+  File "$SCRATCH/qcxr/src/preprocess_parallel.py", line 57, in main
+    np.lib.format.open_memmap(out / "images.npy", mode="w+", dtype=np.uint8, shape=(n, a.size, a.size)).flush()
+    main()
+  File "$SCRATCH/qcxr/src/preprocess_parallel.py", line 57, in main
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$SCRATCH/envs/qcxr/lib/python3.12/site-packages/numpy/lib/_format_impl.py", line 994, in open_memmap
+    np.lib.format.open_memmap(out / "images.npy", mode="w+", dtype=np.uint8, shape=(n, a.size, a.size)).flush()
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$SCRATCH/envs/qcxr/lib/python3.12/site-packages/numpy/lib/_format_impl.py", line 994, in open_memmap
+    np.lib.format.open_memmap(out / "images.npy", mode="w+", dtype=np.uint8, shape=(n, a.size, a.size)).flush()
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$SCRATCH/envs/qcxr/lib/python3.12/site-packages/numpy/lib/_format_impl.py", line 994, in open_memmap
+    marray = numpy.memmap(filename, dtype=dtype, shape=shape, order=order,
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$SCRATCH/envs/qcxr/lib/python3.12/site-packages/numpy/_core/memmap.py", line 290, in __new__
+    marray = numpy.memmap(filename, dtype=dtype, shape=shape, order=order,
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$SCRATCH/envs/qcxr/lib/python3.12/site-packages/numpy/_core/memmap.py", line 290, in __new__
+    mm = mmap.mmap(fid.fileno(), bytes, access=acc, offset=start)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: mmap length is greater than file size
+    marray = numpy.memmap(filename, dtype=dtype, shape=shape, order=order,
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$SCRATCH/envs/qcxr/lib/python3.12/site-packages/numpy/_core/memmap.py", line 290, in __new__
+    mm = mmap.mmap(fid.fileno(), bytes, access=acc, offset=start)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: mmap length is greater than file size
+    mm = mmap.mmap(fid.fileno(), bytes, access=acc, offset=start)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: mmap length is greater than file size
+Traceback (most recent call last):
+  File "$SCRATCH/qcxr/src/preprocess_parallel.py", line 96, in <module>
+Traceback (most recent call last):
+  File "$SCRATCH/qcxr/src/preprocess_parallel.py", line 96, in <module>
+Traceback (most recent call last):
+  File "$SCRATCH/qcxr/src/preprocess_parallel.py", line 96, in <module>
+    main()
+  File "$SCRATCH/qcxr/src/preprocess_parallel.py", line 57, in main
+    main()
+  File "$SCRATCH/qcxr/src/preprocess_parallel.py", line 57, in main
+    np.lib.format.open_memmap(out / "images.npy", mode="w+", dtype=np.uint8, shape=(n, a.size, a.size)).flush()
+    np.lib.format.open_memmap(out / "images.npy", mode="w+", dtype=np.uint8, shape=(n, a.size, a.size)).flush()
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$SCRATCH/envs/qcxr/lib/python3.12/site-packages/numpy/lib/_format_impl.py", line 994, in open_memmap
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$SCRATCH/envs/qcxr/lib/python3.12/site-packages/numpy/lib/_format_impl.py", line 994, in open_memmap
+    main()
+  File "$SCRATCH/qcxr/src/preprocess_parallel.py", line 57, in main
+Traceback (most recent call last):
+  File "$SCRATCH/qcxr/src/preprocess_parallel.py", line 96, in <module>
+    np.lib.format.open_memmap(out / "images.npy", mode="w+", dtype=np.uint8, shape=(n, a.size, a.size)).flush()
+    marray = numpy.memmap(filename, dtype=dtype, shape=shape, order=order,
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$SCRATCH/envs/qcxr/lib/python3.12/site-packages/numpy/lib/_format_impl.py", line 994, in open_memmap
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$SCRATCH/envs/qcxr/lib/python3.12/site-packages/numpy/_core/memmap.py", line 290, in __new__
+    marray = numpy.memmap(filename, dtype=dtype, shape=shape, order=order,
+    main()
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$SCRATCH/envs/qcxr/lib/python3.12/site-packages/numpy/_core/memmap.py", line 290, in __new__
+  File "$SCRATCH/qcxr/src/preprocess_parallel.py", line 57, in main
+    marray = numpy.memmap(filename, dtype=dtype, shape=shape, order=order,
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$SCRATCH/envs/qcxr/lib/python3.12/site-packages/numpy/_core/memmap.py", line 290, in __new__
+    mm = mmap.mmap(fid.fileno(), bytes, access=acc, offset=start)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: mmap length is greater than file size
+    mm = mmap.mmap(fid.fileno(), bytes, access=acc, offset=start)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: mmap length is greater than file size
+    np.lib.format.open_memmap(out / "images.npy", mode="w+", dtype=np.uint8, shape=(n, a.size, a.size)).flush()
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$SCRATCH/envs/qcxr/lib/python3.12/site-packages/numpy/lib/_format_impl.py", line 994, in open_memmap
+    mm = mmap.mmap(fid.fileno(), bytes, access=acc, offset=start)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: mmap length is greater than file size
+    marray = numpy.memmap(filename, dtype=dtype, shape=shape, order=order,
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$SCRATCH/envs/qcxr/lib/python3.12/site-packages/numpy/_core/memmap.py", line 290, in __new__
+    mm = mmap.mmap(fid.fileno(), bytes, access=acc, offset=start)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: mmap length is greater than file size
+[2026-12-03T15:19:43.342] error: *** JOB 2460044 ON ac102 CANCELLED AT 2026-12-03T15:19:43 DUE to SIGNAL Terminated ***

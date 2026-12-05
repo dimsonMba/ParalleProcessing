@@ -1,0 +1,307 @@
+\documentclass[conference]{IEEEtran}
+\IEEEoverridecommandlockouts
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts,amsthm}
+\usepackage{algorithmic}
+\usepackage{algorithm}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,fit,backgrounds,calc,decorations.pathreplacing}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{proposition}{Proposition}
+\makeatletter\let\inputtab\@@input\makeatother  % primitive \input: safe inside tabular
+
+\input{generated/numbers.tex}
+
+% DRAFT NOTES (comments only, not printed):
+% - Every number comes from generated/numbers.tex, written by src/analyze_paper.py from the cluster runs:
+%   ACES sweeps sweep_v2 (28 px), sweep_nih224 (224 px), sweep_nih224_28 (224 px set shrunk to 28 px, job 2464187),
+%   sweep_phase2_regional; Babbage job 91907 (Phase 1,
+%   v1 grids) and job 91908 (scaling study). Nothing is typed by hand except dataset sizes.
+% - Scaling study: ACES jobs 2463138-2463164 (bench_kernel_aces.jsonl, aces_scal_sweep_P); Babbage 91908 for comparison.
+%   Packing jobs 2463167 and 2463685 (pack_*, pack2_*): first-run library loading, not packing (see Parallel performance).
+% - Venue undecided (medical imaging AI vs quantum computing vs HPC); currently IEEE conference format.
+
+\begin{document}
+
+\title{Quantum Kernels Match but Do Not Beat Tuned Classical Classifiers on Rare Chest X-ray Findings: An Equivalence-Tested Benchmark on Two CPU Clusters}
+
+\author{\IEEEauthorblockN{Dimitri Nanmejo}
+\IEEEauthorblockA{\textit{Department of Computer Science} \\
+\textit{Middle Tennessee State University}\\
+Murfreesboro, TN, USA}}
+
+\maketitle
+
+\begin{abstract}
+Quantum classifiers are often proposed for problems with few labeled examples, such as rare findings on chest radiographs. This study tests that proposal with matched controls. Classical and quantum classifiers received the same inputs, eight principal components of embeddings from a frozen DenseNet-121, and were tuned, calibrated and scored with one protocol on 1,200 training samples spanning four findings, five rarity levels (25 to 500 positives), three qubit counts and 20 seeds. Each quantum result was paired with the best classical model on the same sample. On $28\times28$ images, none of \nTests{} comparisons favored a quantum model after Holm correction, \nWorseHolm{} favored the classical model and \nEquivHolm{} were equivalent within $\pm0.02$ AUPRC. Full-resolution images and quantum designs built on lung anatomy gave the same picture. The non-entangling Z feature map yields a kernel with a classical closed form, and the entangling ZZ map's kernel concentrates unless its bandwidth is small. The \nFitsAll{} model fits ran on 192 MPI ranks under a master-worker scheduler at \hrSweepUtil{} to \sweepUtil{} utilization. A distributed one-circuit-per-entry Gram matrix reached a \acesKernSpeedSixtyFour$\times$ speedup on 64 ranks, but caching statevectors was about $10^5$ times faster, so for exact simulation the algorithm matters more than the rank count.
+\end{abstract}
+
+\begin{IEEEkeywords}
+quantum machine learning, quantum kernels, chest radiography, rare findings, equivalence testing, MPI, parallel simulation
+\end{IEEEkeywords}
+
+\section{Introduction}
+
+Findings such as pneumothorax or pulmonary edema appear in only a few percent of chest radiographs, and a new site may be able to label only tens of positives. A common answer is to freeze a pretrained image encoder and fit a small classifier on its embeddings~\cite{raghu2019}. Quantum classifiers are repeatedly proposed for this small-data regime: a quantum kernel embeds each input in a Hilbert space whose dimension grows exponentially with the number of qubits~\cite{havlicek2019,schuld2019}. Medical-imaging studies have reported gains, for example a hybrid network for pneumonia on chest radiographs~\cite{kulkarni2023}. Such comparisons can mislead when they rest on one data split, an untuned baseline, or accuracy on a balanced subset. A large benchmark that tuned both sides found that classical models usually won~\cite{bowles2024}, and theory explains part of the gap: fidelity kernels concentrate as qubits are added~\cite{thanasilp2024}, and their useful regime depends on a bandwidth that is easy to leave untuned~\cite{shaydulin2022,canatar2023}.
+
+This paper asks under which rare-data conditions, if any, a simulated quantum classifier beats strong classical classifiers on the same chest-radiograph features. The image features are fixed, so only the classifier differs. Every model is tuned, calibrated and thresholded the same way on training data only, each finding is evaluated at its natural prevalence over many training samples, and every quantum result is paired with the best classical result on the same sample. A pre-specified equivalence margin turns the null result into a bound. The experiment, several sweeps of 1,200 training samples with up to 11 models each, plus kernels that need one circuit per matrix entry on hardware, also serves as a parallel-computing case study.
+
+The contributions are: (i) a paired, equivalence-tested benchmark of four quantum against three tuned classical classifiers and four reference models on four rare findings, at two resolutions and on the same test images at both; (ii) quantum designs built on lung anatomy, each tested against a classical control with the same inputs and tuning budget; (iii) two mechanisms for the null result, a proof that the Z-map kernel factorizes into one-qubit kernels and a measurement of ZZ-map concentration; and (iv) a three-level parallel implementation with measured utilization, strong and weak scaling, and Karp--Flatt serial fractions.
+
+\section{Background}
+
+A quantum feature map prepares $|\phi(\mathbf{x})\rangle = U(\mathbf{x})|0\rangle^{\otimes n}$ from an input $\mathbf{x}\in\mathbb{R}^n$. The fidelity kernel
+\begin{equation}
+k(\mathbf{x},\mathbf{x}') = |\langle \phi(\mathbf{x}') | \phi(\mathbf{x}) \rangle|^2
+\label{eq:kernel}
+\end{equation}
+can be estimated on hardware with one overlap circuit per pair of inputs and used in a support vector machine (QSVM)~\cite{havlicek2019,schuld2019}. Variational quantum classifiers (VQCs) add trainable gates and read out an expectation value; they are kernel methods too~\cite{schuld2021kernel}. As qubits are added, off-diagonal kernel entries approach zero and the Gram matrix approaches the identity~\cite{thanasilp2024,kubler2021}. A smaller input bandwidth counteracts this~\cite{shaydulin2022,canatar2023} but makes the kernel closer to a classical one, and variational circuits face barren plateaus~\cite{mcclean2018}.
+
+NIH ChestX-ray14 holds 112,120 frontal radiographs with 14 labels mined from reports~\cite{wang2017}; ChestMNIST provides them at $28\times28$ pixels~\cite{yang2023medmnist}. The labels are noisy~\cite{oakdenrayner2020}, which lowers every model's score but favors neither family. Distributed statevector simulators split one large state across nodes~\cite{haner2017}; here the circuits are small enough for one core, and parallelism comes from the many independent circuits and model fits.
+
+\section{Methods}
+
+\subsection{Data}\label{sec:data}
+
+\emph{Low resolution.} From ChestMNIST, a training pool of 15,394 images was drawn from the training patients, topped up so that each study finding had at least 1,200 positives, and a test set of 5,000 images from the test patients at natural prevalence: effusion \prevEffusion, atelectasis \prevAtelectasis, pneumothorax \prevPneumothorax{} and edema \prevEdema. \emph{Full resolution.} The $1024\times1024$ NIH images were resized to $224\times224$; the pool (15,784 images) came from the official training list and the test set (5,000) from the official test list~\cite{wang2017}, whose prevalence is higher: \hrprevEffusion, \hrprevAtelectasis, \hrprevPneumothorax{} and \hrprevEdema. AUPRC, whose chance level is the prevalence, therefore cannot be compared across the two test sets. \emph{Same images at low resolution.} The full-resolution set was also shrunk to $28\times28$ by averaging $8\times8$ pixel blocks, with its split and labels unchanged.
+
+No patient appears in both a pool and its test set. For finding $f$, positive count $p\in\{25,50,100,250,500\}$ and seed $s\in\{0,\dots,19\}$, a training sample holds $p$ positives and 1,000 negatives drawn from the pool with a generator seeded by $(f,p,s)$ only, so every model and qubit count sees the same images.
+
+\subsection{Features}
+
+Images went through a DenseNet-121~\cite{huang2017densenet} trained only on MIMIC-CXR~\cite{johnson2019mimic} (TorchXRayVision~\cite{cohen2022xrv}), with $28\times28$ inputs upsampled to $224\times224$. The 1,024-dimensional embeddings were standardized and reduced by PCA fitted on the pool; the first $d\in\{4,6,8\}$ components, scaled to unit variance, are the input to every classical and quantum model. Eight components keep \explVarEight{} of the variance at low resolution and \hrexplVarEight{} at full resolution. For the anatomy-aware designs, the final $7\times7$ feature map at full resolution was averaged over six lung zones (thirds of each half) and over the two halves, and each zone or half was reduced by a shared PCA.
+
+\subsection{Models}
+
+\emph{Classical:} L2 logistic regression, an RBF-kernel SVM and a one- or two-layer MLP (scikit-learn~\cite{pedregosa2011}), with balanced class weights for the first two.
+
+\emph{Quantum kernels:} the Z and ZZ feature maps of Havl\'{i}\v{c}ek et al.~\cite{havlicek2019}, simulated exactly, on inputs $\mathbf{x}=\sigma\mathbf{z}$ with bandwidth $\sigma$. One repetition of the Z map applies $H$ and $P(2x_i)$ to each qubit; the ZZ map adds $\mathrm{CNOT}_{i,i+1}P_{i+1}(2(\pi-x_i)(\pi-x_{i+1}))\mathrm{CNOT}_{i,i+1}$ for neighboring qubits on a line. Both use two repetitions. The kernel~\eqref{eq:kernel} feeds an SVM with a precomputed Gram matrix.
+
+\begin{proposition}\label{prop:z}
+For the Z map with two repetitions, $k(\mathbf{x},\mathbf{y})=\prod_{i=1}^{n}\kappa(x_i,y_i)$ with $\kappa(x,y)=\cos^2\!x\cos^2\!y+\sin^2\!x\sin^2\!y+\tfrac{1}{2}\sin 2x\,\sin 2y\,\cos 2(x-y)$.
+\end{proposition}
+\begin{proof}
+The Z map uses only one-qubit gates, so the state is a product and the overlap is a product of one-qubit overlaps. For one qubit, $P(2x)HP(2x)H|0\rangle = e^{ix}\cos x\,|0\rangle - i e^{3ix}\sin x\,|1\rangle$; squaring the overlap gives $\kappa$.
+\end{proof}
+
+QSVM-Z is thus a classical kernel method with $O(n)$ cost per entry; the code checks the closed form against simulation to $10^{-12}$.
+
+\emph{VQC:} one repetition of the Z or ZZ map, two layers of trainable $R_Y$, $R_Z$ rotations and a CNOT ring, and an affine readout of $\langle Z_1\rangle$, trained with Adam (rate 0.2, 80 full-batch steps) on class-weighted cross-entropy. The batched simulators were checked against PennyLane~\cite{bergholm2018} to $10^{-9}$.
+
+\emph{Reference models}, fitted once per sample: logistic regression on 64 components and on all 1,024 dimensions (a linear probe), an MLP head on all 1,024 dimensions, and a five-layer CNN (35,089 parameters) trained from scratch on the images at $28\times28$ or $128\times128$.
+
+\emph{Anatomy-aware designs}\label{sec:regional}. Zone kernels give each of the six zones its own $d$-qubit kernel and combine them by mean or product; the product equals the kernel of a $6d$-qubit state without entanglement between zones. The left-right circuit encodes the two halves of one image and computes a symmetry score $|\langle\phi(\mathbf{r})|\phi(\mathbf{l})\rangle|^2$, which the SVM kernel combines with the product kernel of the halves. Each design has a classical control with RBF kernels, the same inputs, the same combination rule and the same number of tuning settings. Only the ZZ versions are quantum in substance (Proposition~\ref{prop:z}); before the sweep none of the designs was concentrated (largest off-diagonal standard deviation \regConcMinStd{} to \regConcMaxStd).
+
+\subsection{Protocol}\label{sec:protocol}
+
+Each feature-based model was tuned by stratified 3-fold cross-validation on average precision. The QSVM searched $\sigma\in\{0.01,0.02,0.05,0.1,0.25,0.5\}$ and $C\in\{0.1,1,10\}$, and the RBF-SVM the same $C$ with $\gamma d\in\{0.03,\dots,10\}$, 18 settings each; logistic regression and the MLP also had 18 settings, and the VQC four input scales from 0.05 to 0.5. Out-of-fold scores were Platt-scaled~\cite{platt2000}, corrected to the deployment prevalence~\cite{saerens2002} and used to set an F1-optimal threshold; the refitted model was scored once on the test set. The primary metric is AUPRC, which suits rare positives better than ROC AUC~\cite{saito2015}; AUROC and calibration were also recorded.
+
+\subsection{Statistical analysis}
+
+For quantum model $q$ and cell $(f,p,d)$, the paired difference is $\Delta_s=\mathrm{AUPRC}_q(s)-\mathrm{AUPRC}_b(s)$ over 20 seeds, where $b$ is the classical model with the highest mean in that cell; choosing $b$ after seeing the scores can only favor the classical side. Each cell received a Wilcoxon test, a bootstrap 95\% interval and a TOST equivalence test~\cite{schuirmann1987,lakens2017} with margin $\pm0.02$, fixed in advance. Holm's procedure~\cite{holm1979} controlled the error over the \nTests{} cells of each resolution~\cite{demsar2006}. A second analysis at 8 qubits resampled both seeds and test images (1,000 replicates) from the saved per-image scores.
+
+\subsection{Parallel implementation}\label{sec:parallel}
+
+\begin{figure*}[t]
+\centering
+\begin{tikzpicture}[font=\footnotesize, node distance=4mm and 6mm,
+  box/.style={draw=black!70, rounded corners=2pt, align=center, inner sep=3pt, fill=white},
+  stage/.style={box, minimum height=9mm, text width=27mm},
+  rank/.style={draw=black!60, fill=blue!7, minimum width=7mm, minimum height=5mm, inner sep=1pt, font=\scriptsize},
+  arr/.style={-{Latex[length=2mm]}, line width=0.5pt}]
+% pipeline
+\node[stage] (img) {about 20,000 images\\$28$ or $224$ px, NIH};
+\node[stage, right=of img] (ext) {DenseNet-121\\(MIMIC weights)\\pooled and zone features};
+\node[stage, right=of ext] (pca) {PCA on training pool\\threaded BLAS};
+\node[stage, right=of pca] (sweep) {1,200 tasks\\$(f,p,s,d)$\\up to 11 models each};
+\node[stage, right=of sweep] (ana) {Paired tests\\TOST, Holm, bootstrap\\tables, figures};
+\draw[arr] (img) -- (ext); \draw[arr] (ext) -- (pca); \draw[arr] (pca) -- (sweep); \draw[arr] (sweep) -- (ana);
+% level 1
+\node[box, below=7mm of ext, text width=40mm] (l1) {\textbf{Level 1: data-parallel inference}\\each rank takes a strided shard;\\rank 0 merges the shards};
+% level 2
+\node[box, below=7mm of sweep, text width=50mm] (l2) {\textbf{Level 2: MPI master-worker sweep}\\rank 0 queues tasks, longest first; workers\\request work with non-blocking messages and\\keep one task prefetched; 191 workers, 2 nodes};
+% level 3
+\node[box, below=5mm of l2, text width=50mm] (l3) {\textbf{Level 3: row-distributed Gram matrix}\\broadcast inputs; rows dealt cyclically;\\one overlap circuit per entry; gather at rank 0};
+\draw[arr, dashed] (ext) -- (l1); \draw[arr, dashed] (sweep) -- (l2); \draw[arr, dashed] (l2) -- (l3);
+% rank strip for level 3
+\node[rank, right=6mm of l3, yshift=4mm] (r1) {$P_1$};
+\node[rank, right=0mm of r1] (r2) {$P_2$};
+\node[rank, right=0mm of r2] (r3) {$P_3$};
+\node[rank, right=0mm of r3] (r4) {$P_4$};
+\node[font=\scriptsize, below=0.5mm of r2.south east, align=center] {rows $i$, $i{+}4$, $i{+}8$, \dots};
+\end{tikzpicture}
+\caption{Pipeline and the three levels of parallelism. Level 1 ran as 8 ranks of 12 threads on one node, level 2 as 192 single-threaded ranks on two nodes; level 3 is the scaling study.}
+\label{fig:arch}
+\end{figure*}
+
+The pipeline has three levels of parallelism (Fig.~\ref{fig:arch}). \emph{Level 1}, feature extraction, is data-parallel: each of 8 ranks (12 threads each) takes every 8th image and rank 0 merges the shards. \emph{Level 2} is the sweep. A task is one training sample $(f,p,s,d)$ with all models that depend on $d$, and Algorithm~\ref{alg:mw}, built on mpi4py~\cite{dalcin2021}, schedules 1,200 tasks over 191 workers on two nodes, longest estimated cost first~\cite{graham1969lpt}. Workers keep one task prefetched and use one thread each; every rank writes its own results, so a restarted job skips finished tasks. \emph{Level 3} computes a Gram matrix the way hardware would, one overlap circuit per entry (PennyLane lightning.qubit): inputs are broadcast, rows are dealt cyclically to balance the triangle, and rank 0 gathers them. For $n=600$ images (180,300 entries, ZZ map, 8 qubits), the largest deviation from the exact kernel was \kernMaxErr.
+
+\begin{algorithm}[t]
+\caption{Master-worker sweep with prefetch}\label{alg:mw}
+\begin{algorithmic}[1]
+\STATE \textbf{rank 0:} $Q \leftarrow$ tasks sorted by estimated cost, descending; post non-blocking receives for READY
+\WHILE{some worker is active}
+  \FOR{each worker $w$ whose READY has arrived}
+    \IF{$Q$ not empty} \STATE isend$(Q.\mathrm{pop}(), w)$; re-post receive
+    \ELSE \STATE isend(STOP, $w$); mark $w$ inactive \ENDIF
+  \ENDFOR
+\ENDWHILE
+\STATE \textbf{worker:} send READY twice (prefetch)
+\LOOP
+  \STATE $t \leftarrow$ recv(0); \textbf{if} $t=$ STOP \textbf{then} exit
+  \STATE fit all models of $t$; write results; send READY
+\ENDLOOP
+\end{algorithmic}
+\end{algorithm}
+
+All production runs used ACES at Texas A\&M University: nodes with two 48-core Xeon Platinum 8468 processors, one rank per core. The scaling study ran one job per rank count from 1 to 192. Utilization is worker busy time over (workers $\times$ wall time); the Karp--Flatt metric $e=(1/S-1/P)/(1-1/P)$ estimates the serial fraction from speedup $S$ on $P$ ranks~\cite{karpflatt1990,amdahl1967,gustafson1988}.
+
+\section{Results}
+
+\subsection{Accuracy}
+
+Table~\ref{tab:auprc} lists mean test AUPRC at 8 qubits on the low-resolution data. The quantum models stayed close to the classical ones and led no column; the ZZ-map VQC was the weakest 8-feature model in 9 of the 12 columns. At full resolution QSVM-Z led two of twelve columns, by less than 0.002, and the ZZ-map VQC was weakest in 6. Pneumothorax and edema stayed within a few hundredths of chance at low resolution. Among the reference models, the CNN trained from scratch was best at 500 positives for \cnnBestCount{} of the 4 findings at low resolution but last in 11 of the 12 columns at full resolution, where logistic regression on 64 or 1,024 dimensions led most columns. The 8-feature bottleneck that the qubit count imposes costs accuracy for both families.
+
+\begin{table*}[t]
+\centering
+\caption{Mean test AUPRC over 20 seeds, $28\times28$ images. Classical and quantum models use 8 PCA features (8 qubits); the reference models use 64 components, all 1,024 embedding dimensions, or the images. Bold marks the best value in each column. Chance equals prevalence.}
+\label{tab:auprc}
+\setlength{\tabcolsep}{3.2pt}
+\begin{tabular}{l ccc ccc ccc ccc}
+\toprule
+ & \multicolumn{3}{c}{Effusion (\prevEffusion)} & \multicolumn{3}{c}{Atelectasis (\prevAtelectasis)} & \multicolumn{3}{c}{Pneumothorax (\prevPneumothorax)} & \multicolumn{3}{c}{Edema (\prevEdema)} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}\cmidrule(lr){8-10}\cmidrule(lr){11-13}
+Positives & 25 & 100 & 500 & 25 & 100 & 500 & 25 & 100 & 500 & 25 & 100 & 500 \\
+\midrule
+\inputtab{generated/tab_auprc_all.tex}
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\subsection{Paired comparison}
+
+Table~\ref{tab:paired} and Fig.~\ref{fig:paired} summarize the paired differences. At low resolution no quantum model was significantly better in any of the \nTests{} cells after Holm correction; \nWorseHolm{} were significantly worse and \nEquivHolm{} equivalent within $\pm0.02$, and the best quantum model in a cell was at most \gapMax{} AUPRC ahead of the best classical one. Full resolution gave \hrnBetterHolm{} wins, \hrnWorseHolm{} losses and \hrnEquivHolm{} equivalences, with a largest gap of \hrgapMax. The losses were concentrated in the ZZ-map models. The median between-seed standard deviation of a paired difference was \sdMedian{} AUPRC (\hrsdMedian{} at full resolution), so 20 seeds detect a 0.02 difference with 90\% power in all but the noisiest cells. Resampling the test images as well as the seeds widened the intervals without changing the conclusion: at 8 qubits, \btEquiv{} of \btCells{} intervals lay inside $\pm0.02$ at low resolution and \hrbtEquiv{} at full resolution, and none lay above zero.
+
+\begin{table}[t]
+\centering
+\caption{Paired tests against the best classical model, 60 cells per quantum model and resolution (4 findings $\times$ 5 positive counts $\times$ 3 qubit counts), Holm-corrected at $\alpha=0.05$.}
+\label{tab:paired}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lcccc}
+\toprule
+Quantum model & Better & Worse & Equivalent & Mean $\Delta$ range \\
+\midrule
+\inputtab{generated/tab_paired.tex}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figs/paired_delta.pdf}
+\caption{Quantum minus best classical AUPRC at 8 qubits, paired by training sample (mean and 95\% bootstrap interval over 20 seeds), at both resolutions. The shaded band is the $\pm0.02$ equivalence margin. A quantum benefit would appear above the band.}
+\label{fig:paired}
+\end{figure*}
+
+\subsection{Resolution}\label{sec:resolution}
+
+On their own test sets the two resolutions looked alike: at 500 positives the best classical 8-feature model reached AUROCs of \aurocEffusion{} (low) and \hraurocEffusion{} (full) for effusion and \aurocPneumothorax{} and \hraurocPneumothorax{} for pneumothorax. The same-image set separates resolution from population, because each of its \sameFits{} fits has a full-resolution twin trained on the same images and scored on the same test images (Table~\ref{tab:sameimage}). Full resolution raised the mean AUROC of the 8-feature models by \sameDeltaEffusion{} for effusion, \sameDeltaPneumothorax{} for pneumothorax and \sameDeltaAtelectasis{} for atelectasis, while edema changed little; it was significantly better in \sameHigher{} of \sameCells{} cells and worse in \sameLower. On the shrunk images the best classical model scored below its ChestMNIST figures for every finding (effusion \sameaurocEffusion), so the ChestMNIST test split is the easier one and hid the gain; part of that gap may come from ChestMNIST's resizing rather than its patients. Only the CNN did worse at full resolution, by up to \sameDropCNNEdema{} AUROC, likely because the blurred upsampled images leave a small network less to overfit. Resolution moved both families together: on the shrunk images the paired tests gave \smnBetterHolm{} quantum wins, \smnWorseHolm{} losses and \smnEquivHolm{} equivalences.
+
+\begin{table}[t]
+\centering
+\caption{Same test images at two resolutions: mean AUROC at $224\times224$ minus AUROC on the same images shrunk to $28\times28$. Last two columns: cells (20 paired seeds each) significantly higher or lower at full resolution after Holm correction, of 60 per 8-feature model and 20 per reference model.}
+\label{tab:sameimage}
+\setlength{\tabcolsep}{4pt}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{lrrrrrr}
+\toprule
+Model & Eff. & Atel. & Pnx. & Edema & Higher & Lower \\
+\midrule
+\inputtab{generated/tab_same_image.tex}
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\subsection{Anatomy-aware designs}
+
+Table~\ref{tab:regional} compares each design with its control on the full-resolution data. They were equivalent within $\pm0.02$ in \regEquiv{} of \regTests{} cells; the quantum version was better in \regBetter{} and worse in \regWorse. The zone input itself helped a little: the best regional quantum design beat the best flat classical model by up to \regGapMax{} AUPRC, but against the best of the flat models and the regional controls it was ahead in \regCtlGapPos{} of \regCells{} cells, by at most \regCtlGapMax. The symmetry score alone ranked positives no better than chance (average precision \symLiftMean{} times the prevalence).
+
+\begin{table}[t]
+\centering
+\caption{Anatomy-aware designs, $224\times224$ images, 60 cells each. Top: quantum design against its classical control. Bottom: zone and left-right inputs against the flat 8-component input. Holm-corrected within each block; mean $\Delta$ over all cells.}
+\label{tab:regional}
+\setlength{\tabcolsep}{2.4pt}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{llcccc}
+\toprule
+Model & Compared with & Better & Worse & Equiv. & Mean $\Delta$ \\
+\midrule
+\inputtab{generated/tab_regional.tex}
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\subsection{Why the quantum models did not help}\label{sec:why}
+
+Proposition~\ref{prop:z} accounts for the Z map: QSVM-Z is a product of smooth one-qubit kernels, a classical kernel like the RBF kernel, and it performed like one. The ZZ map is the only entangling map here, and its kernel concentrates. On the low-resolution features at $\sigma=1$ its mean off-diagonal value was \concZZOneEight{} at 8 qubits and \concZZOneSixteen{} at 16, so most pairs of radiographs looked almost orthogonal. Cross-validation avoided that regime by choosing small bandwidths, where the kernel varies smoothly and behaves like a classical one~\cite{shaydulin2022}.
+
+\subsection{Tuning grids}\label{sec:grids}
+
+A first run with narrower grids (four QSVM bandwidths from 0.1 to 1, three values each of $\gamma$ and $C$, a fixed VQC scale) chose a grid edge in \vOnezzSmallestScale{} of QSVM-ZZ fits, \vOnerbfGammaEdge{} of RBF-SVM fits and \vOnelogregCEdge{} of logistic-regression fits. The grids of Section~\ref{sec:protocol} lowered these shares to \zzSmallestScale, \rbfGammaEdge{} and \logregCEdge, raised the mean AUPRC of QSVM-ZZ from \vOnemeanQSVMzz{} to \meanQSVMzz{} and cut the significant quantum losses from \vOnenWorseHolm{} to \nWorseHolm, without producing a quantum win. Edges remained on both sides: QSVM-ZZ chose $C=10$ in \vTwoqzzCtopEdge{} of low-resolution fits, while at full resolution the RBF-SVM chose $C=0.1$ in \hrvTworbfCbotEdge{} and the ZZ-map VQC its smallest scale in \hrvTwovqczzLowEdge. A third run widened $C$ to nine values from 0.01 to 100 for both QSVMs and the RBF-SVM (54 settings each) and added VQC scales of 0.01 and 0.02, refitting these five models on the same training samples. No edge then held more than \vThreemaxEdge{} of a model's fits at low resolution or \hrvThreemaxEdge{} at full resolution, and no model's mean AUPRC moved by more than \vThreemaxMeanShift. The paired tests kept their verdict: no quantum win, \vThreenWorseHolm{} and \hrvThreenWorseHolm{} classical wins at the two resolutions (\nWorseHolm{} and \hrnWorseHolm{} before), and \vThreenEquivHolm{} and \hrvThreenEquivHolm{} equivalent pairs, so the results above use the second grids.
+
+\subsection{Parallel performance}
+
+The low-resolution sweep of \sweepTasks{} tasks ran in \sweepWallMin{} minutes on \sweepRanks{} ranks (\sweepCoreHours{} core-hours, \sweepUtil{} utilization), the full-resolution sweep in \hrSweepWallMin{} minutes (\hrSweepUtil) and the anatomy-aware sweep in \regSweepWallMin{} minutes (\regSweepUtil). The runs were short, so start-up and the last tasks weighed on utilization: the busiest worker computed for \sweepBusyMaxMin{} of the \sweepWallMin{} minutes. A fit at 8 qubits took \rtSVMEight~s for the RBF-SVM, \rtQSVMzzEight~s for QSVM-ZZ and \rtVQCzEight~s for the Z-map VQC on one core; the QSVM figure relies on statevector caching, which hardware cannot use.
+
+\begin{table}[t]
+\centering
+\caption{Strong and weak scaling on ACES. Gram matrix: 180,300 one-circuit entries (ZZ map, 8 qubits); the weak test grows $n$ with $\sqrt{P}$. Sweep: a fixed grid of \acesSweepTasks{} tasks; time is the whole job, $S$ and $E$ count only the task phase. $P=96$ fills one node.}
+\label{tab:scaling}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{rrrrrrrrr}
+\toprule
+ & \multicolumn{4}{c}{Gram matrix, strong} & weak & \multicolumn{3}{c}{Sweep, strong} \\
+\cmidrule(lr){2-5}\cmidrule(lr){6-6}\cmidrule(lr){7-9}
+$P$ & time (s) & $S$ & $E$ & $e_{KF}$ & $E$ & time (s) & $S$ & $E$ \\
+\midrule
+\inputtab{generated/tab_scaling.tex}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figs/scaling.pdf}
+\caption{Left: strong-scaling speedup of the distributed Gram matrix and of the \acesSweepTasks-task sweep (task phase). Right: strong and weak efficiency of the Gram matrix.}
+\label{fig:scaling}
+\end{figure}
+
+The one-circuit-per-entry Gram matrix fell from \acesKernSerialMin{} minutes on one rank to \acesKernSecSixtyFour~s on 64, a \acesKernSpeedSixtyFour$\times$ speedup (efficiency \acesKernEffSixtyFour; Table~\ref{tab:scaling}, Fig.~\ref{fig:scaling}). Communication never took more than \acesKernOverheadMax~s, and below one full node the Karp--Flatt fraction was small and fell with $P$; its value at two ranks reflects speed differences between nodes, since each rank count ran on a different node. Past 64 ranks the strong test stopped scaling (\acesKernSecNinetySix~s on 96 ranks, \acesKernSecMax~s on 192). The circuits did not slow down: in the weak test, with about \acesWeakPerRank{} circuits per rank, the time per circuit stayed between \acesWeakPerEntryMin{} and \acesWeakPerEntryMax~ms and efficiency was still \acesWeakEffMax{} at 192 ranks. With only \acesKernPerRankMax{} circuits per rank, the strong test instead exposed a fixed per-rank cost of roughly \acesKernFixedMax{} to \acesKernFixedNinetySix~s, which we attribute mainly to every core loading the simulator library from the shared file system at once.
+
+The sweep test of \acesSweepTasks{} cheap tasks scaled to \acesSweepTaskSpeedMax$\times$ on 192 ranks in its task phase, or \acesSweepSpeedMax$\times$ counting start-up, which varied from \acesSweepSetupMin{} to \acesSweepSetupMax~s. Its mean busy time per task rose from \acesSweepPerTaskOne~s on one rank to at most \acesSweepPerTaskMax~s on full nodes, a per-core slowdown consistent with shared memory bandwidth and lower clock rates. A direct packing test (96 ranks on one node against 48 on each of two) was dominated by the same library-loading cost in the first run of each job and was too small to isolate packing.
+
+Algorithm choice mattered more than rank count. One circuit per entry computed \circuitRateAces{} entries per second on one core, while caching one statevector per image and forming all overlaps with a matrix product computed \cachedRate{} per second on one thread; \acesKernPmax{} ranks recover a factor of \acesKernSpeedMax{} of that gap. The circuit path is the relevant baseline for hardware and noisy simulation, but exact simulation should cache states.
+
+\section{Discussion}
+
+On these features the quantum classifiers were at best equivalent to the best classical classifier and often worse, at two resolutions, on two test populations and with anatomy-aware inputs. Section~\ref{sec:why} makes this unsurprising: the Z-map kernel is classical by construction, and the ZZ kernel either concentrates or, at the bandwidths cross-validation prefers, behaves like a smooth classical kernel, in line with large benchmarks~\cite{bowles2024} and theory~\cite{thanasilp2024,shaydulin2022,canatar2023}. The anatomy-aware designs show why matched controls matter: they beat the flat classical models in some cells, but so did the same designs with RBF kernels. The equivalence tests turn the null result into a bound: in \nEquivHolm{} of \nTests{} low-resolution cells and \hrnEquivHolm{} of \hrnTests{} full-resolution cells, any quantum benefit is smaller than 0.02 AUPRC.
+
+\emph{Limitations.} Eight components of a frozen encoder leave every model's accuracy modest; a DenseNet-121 trained end to end on ChestX-ray14 reached AUROCs of 0.81 to 0.89 on these findings~\cite{rajpurkar2017chexnet}. Labels are noisy~\cite{oakdenrayner2020}, and exact simulation without shot or device noise is an upper bound on hardware. At 500 positives the 20 training samples overlap heavily, so those seeds are not independent. Wider grids changed little (Section~\ref{sec:grids}), but the VQC input scale still stops at 0.5 and other untested settings could matter.
+
+\emph{Future work.} An evaluation on CheXpert with its radiologist-labeled test set~\cite{irvin2019chexpert}, and the ZZ designs under shot noise, where the one-circuit-per-entry path of Section~\ref{sec:parallel} becomes the only option.
+
+\section{Conclusion}
+
+Under matched inputs, tuning and paired evaluation, simulated quantum kernels and variational classifiers did not beat tuned classical classifiers on four rare chest-radiograph findings, at either resolution or with inputs built from lung anatomy; in most regimes the two were equivalent within 0.02 AUPRC. The Z kernel is classically computable in linear time, and the ZZ kernel concentrates. A master-worker MPI design ran each 1,200-task benchmark in under 40 minutes on two nodes, but caching statevectors beat any amount of circuit-level parallelism for exact simulation.
+
+\section*{Data and Code Availability}
+The datasets and encoder weights are public. The code, Slurm scripts, logs, per-image scores and the analysis that generates every number here will be released with the final version.
+
+\bibliographystyle{IEEEtran}
+\bibliography{refs}
+
+\end{document}

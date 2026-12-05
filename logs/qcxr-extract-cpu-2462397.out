@@ -1,0 +1,18 @@
+job 2462397 on ac020: 1 node(s), 8 task(s), partition cpu
+CPU(s):              96
+Thread(s) per core:  1
+Core(s) per socket:  48
+Socket(s):           2
+Model name:          Intel(R) Xeon(R) Platinum 8468
+{"rank": 5, "world": 8, "host": "ac020", "device": "cpu", "n": 2598, "seconds": 61.106289899908006, "img_per_s": 42.51608147468156, "max_rss_mb": 1704.66796875, "threads": 12, "encoder": "densenet"}
+{"rank": 7, "world": 8, "host": "ac020", "device": "cpu", "n": 2598, "seconds": 61.27234293194488, "img_per_s": 42.40085943646052, "max_rss_mb": 1821.15625, "threads": 12, "encoder": "densenet"}
+{"rank": 6, "world": 8, "host": "ac020", "device": "cpu", "n": 2598, "seconds": 61.44433121010661, "img_per_s": 42.28217556988675, "max_rss_mb": 1964.75, "threads": 12, "encoder": "densenet"}
+{"rank": 4, "world": 8, "host": "ac020", "device": "cpu", "n": 2598, "seconds": 61.632637184113264, "img_per_s": 42.15299099143, "max_rss_mb": 1649.9609375, "threads": 12, "encoder": "densenet"}
+{"rank": 2, "world": 8, "host": "ac020", "device": "cpu", "n": 2598, "seconds": 61.812167757190764, "img_per_s": 42.03055958505465, "max_rss_mb": 1682.25, "threads": 12, "encoder": "densenet"}
+{"rank": 0, "world": 8, "host": "ac020", "device": "cpu", "n": 2598, "seconds": 61.975813107099384, "img_per_s": 41.91957910274511, "max_rss_mb": 1951.64453125, "threads": 12, "encoder": "densenet"}
+{"rank": 1, "world": 8, "host": "ac020", "device": "cpu", "n": 2598, "seconds": 62.40029408503324, "img_per_s": 41.63441916571243, "max_rss_mb": 1690.94140625, "threads": 12, "encoder": "densenet"}
+{"rank": 3, "world": 8, "host": "ac020", "device": "cpu", "n": 2598, "seconds": 62.3937586187385, "img_per_s": 41.63878018433324, "max_rss_mb": 1991.19140625, "threads": 12, "encoder": "densenet"}
+{"mode": "flat", "seconds": 0.89077053591609, "threads": "32", "explained_var": [0.524568039114161, 0.5937362302458653, 0.6344709056413571, 0.8628159199404659], "n": 20784, "dim": 1024, "shape": [20784, 64]}
+{"mode": "zones", "seconds": 4.94792549405247, "threads": "32", "explained_var": [0.3807501869020082, 0.447516082048755, 0.4981035917965172, 0.6085209646824848], "n": 20784, "dim": 1024, "shape": [20784, 6, 16]}
+{"mode": "halves", "seconds": 2.085973802022636, "threads": "32", "explained_var": [0.43616834482080885, 0.5095188025005252, 0.556078821293861, 0.6629899998993951], "n": 20784, "dim": 1024, "shape": [20784, 2, 16]}
+ranks 8 images 20784 max s 62.40029408503324

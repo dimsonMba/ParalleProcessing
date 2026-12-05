@@ -1,0 +1,31 @@
+{
+ "items": [
+  [
+   "PennyLane default.qubit, one circuit per entry",
+   62.14212504269819
+  ],
+  [
+   "PennyLane lightning.qubit, one circuit per entry, 1 rank",
+   134.09416871614368
+  ],
+  [
+   "same, 2 MPI ranks",
+   257.55707515415884
+  ],
+  [
+   "Cached statevectors + BLAS overlap, 1 thread",
+   8761149.600269027
+  ],
+  [
+   "same, 2 threads",
+   13624674.946273431
+  ]
+ ],
+ "weak": {
+  "t1": 77.39513328000001,
+  "n1": 140,
+  "t2": 84.217409479,
+  "n2": 198,
+  "efficiency": 0.9189920915259077
+ }
+}

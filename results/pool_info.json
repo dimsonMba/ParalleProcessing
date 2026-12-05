@@ -1,0 +1,22 @@
+{
+ "natural_prev": {
+  "pneumothorax": 0.04721669980119284,
+  "effusion": 0.1180226334301881,
+  "edema": 0.021537442014579192,
+  "atelectasis": 0.10190141204057705
+ },
+ "n_train": 15394,
+ "n_test": 5000,
+ "train_pos": {
+  "pneumothorax": 1209,
+  "effusion": 2011,
+  "edema": 1200,
+  "atelectasis": 1558
+ },
+ "test_pos": {
+  "pneumothorax": 237,
+  "effusion": 597,
+  "edema": 91,
+  "atelectasis": 520
+ }
+}

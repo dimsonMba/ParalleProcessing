@@ -1,0 +1,7 @@
+job 2460070 on ac008: 1 node(s), 8 task(s), partition cpu
+CPU(s):              96
+Thread(s) per core:  1
+Core(s) per socket:  48
+Socket(s):           2
+Model name:          Intel(R) Xeon(R) Platinum 8468
+...[2026-12-03T15:29:53.005] error: *** JOB 2460070 ON ac008 CANCELLED AT 2026-12-03T15:29:53 DUE TO TIME LIMIT ***
