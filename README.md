@@ -10,6 +10,8 @@ positive examples are rare. All models get the same inputs and the same tuning a
 with a master-worker scheduler keeping 85–88% of workers busy. A distributed Gram matrix sped up 44.6× on
 64 ranks, but caching statevectors was about 10^5 times faster. The full write-up is in `paper/main.pdf`.
 
+Repository: https://github.com/dimsonMba/ParalleProcessing
+
 ## Layout
 | Path | Contents |
 |---|---|
@@ -67,3 +69,6 @@ tectonic paper/main.tex
   `analyze_paper.py` writes.
 - Fits are paired across models and sweeps because each training sample depends only on the finding, the
   number of positives and the seed.
+
+## License
+MIT, see `LICENSE`. The datasets and encoder weights keep their own licenses and are not part of this repository.
